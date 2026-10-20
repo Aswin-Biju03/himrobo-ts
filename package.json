@@ -1,0 +1,25 @@
+{
+  "name": "himrobo-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Next.js TypeScript application for HIM Robotics - Intelligent Autonomous Solutions.",
+  "scripts": {
+    "dev": "tsx server.ts --dev",
+    "build": "next build && node scripts/copy-vendor.mjs",
+    "start": "tsx server.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
