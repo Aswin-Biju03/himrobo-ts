@@ -18,20 +18,20 @@ Development mode: `npm run dev` (also `http://localhost:3000`).
 ## Architecture
 
 ```
-app/route.js               -> /              (serves content/index.html)
-app/privacy/route.js       -> /privacy       (serves content/privacy.html)
-app/terms-of-use/route.js  -> /terms-of-use  (serves content/terms-of-use.html)
-app/[...slug]/route.js     -> styled 404 page with status 404
-server.mjs                 -> custom Next server handling the reserved /_next/* paths
-lib/pages.js               -> route handler helper (page bytes + ?_rsc -> 404)
-lib/images.js              -> datocms filename -> local image mapping
+app/route.ts              -> /              (serves content/index.html)
+app/privacy/route.ts      -> /privacy       (serves content/privacy.html)
+app/terms-of-use/route.ts -> /terms-of-use  (serves content/terms-of-use.html)
+app/[...slug]/route.ts    -> styled 404 page with status 404
+server.ts                 -> custom Next server handling the reserved /_next/* paths
+lib/pages.ts              -> route handler helper (page bytes + ?_rsc -> 404)
+lib/images.ts             -> datocms filename -> local image mapping
 
-content/                   the captured pages, served byte-identical
-vendor/_next/static/       the original site's compiled chunks + webfonts
-public/                    images (4 widths), models (.glb), favicon.svg, noop.js
+content/                  the captured pages, served byte-identical
+vendor/_next/static/      the original site's compiled chunks + webfonts
+public/                   images (4 widths), models (.glb), favicon.svg, noop.js
 ```
 
-`server.mjs` mirrors the proven static-clone `serve.js` behaviour:
+`server.ts` mirrors the proven static-clone `serve.js` behaviour:
 
 - `/_next/image?url=...&w=...` → serves the pre-downloaded local width variant (offline)
 - `/_next/static/**` → serves the original compiled assets from `vendor/` at their original URLs

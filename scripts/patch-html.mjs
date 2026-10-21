@@ -1,0 +1,552 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const htmlPath = path.resolve('content/index.html');
+let html = fs.readFileSync(htmlPath, 'utf8');
+
+const CSS_RULES = `    <style id="him-services-style">
+        /* --- HIM Robotics: Separate Services Cards & Fly-In Animation --- */
+        .him-services-deck-wrap {
+            position: relative !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            width: 100% !important;
+            max-width: 540px !important;
+            margin-bottom: 32px !important;
+            justify-self: end !important;
+            grid-column: 1 / -1 !important;
+            z-index: 10 !important;
+            opacity: 0;
+            transform: translate3d(80px, 0, 0);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            will-change: transform, opacity;
+        }
+
+        .him-services-deck-wrap.him-in-view {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) !important;
+        }
+
+        /* 4 Interactive Service Tabs (top of cards) */
+        .him-tabs-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 10px !important;
+            width: 100% !important;
+        }
+
+        .him-tab-btn {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 11px 16px !important;
+            border-radius: 12px !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            text-align: left !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            color: #3f3f46 !important;
+            outline: none !important;
+        }
+
+        .him-tab-btn:hover {
+            background: #ffffff !important;
+            color: #e05c00 !important;
+            border-color: #e05c00 !important;
+            box-shadow: 0 2px 10px rgba(224, 92, 0, 0.18) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        .him-tab-btn.active {
+            background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
+            color: #ffffff !important;
+            border-color: #e05c00 !important;
+            box-shadow: 0 4px 14px rgba(224, 92, 0, 0.4) !important;
+            transform: translateY(-2px) scale(1.02) !important;
+        }
+
+        .him-tab-num {
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.04em !important;
+            opacity: 0.9 !important;
+        }
+
+        .him-tab-title {
+            flex: 1 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+        }
+
+        /* Cards Stack Deck Area */
+        .him-cards-deck {
+            position: relative !important;
+            display: grid !important;
+            grid-template-areas: "card" !important;
+            width: 100% !important;
+            min-height: 330px !important;
+            perspective: 1200px !important;
+        }
+
+        /* Individual Separate Service Card */
+        .him-service-card {
+            grid-area: card !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(24px) !important;
+            -webkit-backdrop-filter: blur(24px) !important;
+            border: 1.5px solid rgba(224, 92, 0, 0.35) !important;
+            border-top: 5px solid #e05c00 !important;
+            border-radius: 22px !important;
+            box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.2), 0 0 32px rgba(224, 92, 0, 0.14) !important;
+            padding: 28px 32px !important;
+            will-change: transform, opacity;
+            transform-origin: center right !important;
+        }
+
+        /* ========================================================
+           SEPARATE CARDS ANIMATE FROM SIDE ONE BY ONE ON SCROLL
+           ======================================================== */
+
+        /* Active Card: Slid into place from side, fully visible & interactive */
+        .him-service-card.is-active {
+            transform: translate3d(0, 0, 0) scale(1) !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            z-index: 10 !important;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.3s ease !important;
+        }
+
+        /* Next Cards (upcoming): waiting to the side (off to the right) */
+        .him-service-card.is-next {
+            transform: translate3d(120%, 0, 0) scale(0.95) !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            z-index: 15 !important;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        /* Previous Cards (scrolled past): recessed back into a neat stack */
+        .him-service-card.is-prev {
+            transform: translate3d(-24px, -12px, 0) scale(0.95) !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        /* Card Header */
+        .him-card-header {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding-bottom: 12px !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .him-live-dot {
+            width: 9px !important;
+            height: 9px !important;
+            background-color: #e05c00 !important;
+            border-radius: 999px !important;
+            display: inline-block !important;
+            box-shadow: 0 0 10px #e05c00 !important;
+            animation: himDotPulse 1.6s infinite ease-in-out !important;
+        }
+
+        @keyframes himDotPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+
+        .him-badge-text {
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.08em !important;
+            text-transform: uppercase !important;
+            color: #e05c00 !important;
+        }
+
+        .him-step-badge {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.06em !important;
+            color: #52525b !important;
+            background: rgba(0, 0, 0, 0.05) !important;
+            padding: 4px 12px !important;
+            border-radius: 999px !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* Card Title */
+        .him-card-title,
+        .him-card-title.text-heading-4 {
+            font-size: 1.85rem !important;
+            font-weight: 800 !important;
+            line-height: 1.25 !important;
+            color: #111827 !important;
+            letter-spacing: -0.025em !important;
+            margin: 0 !important;
+        }
+
+        /* Card Description */
+        .him-card-desc,
+        .him-card-desc p,
+        .him-card-desc.text-paragraph-medium,
+        .him-card-desc.text-paragraph-medium p {
+            font-size: 1.15rem !important;
+            line-height: 1.68 !important;
+            color: #374151 !important;
+            font-weight: 450 !important;
+            flex: 1 !important;
+            margin: 0 !important;
+        }
+
+        /* Card Footer */
+        .him-card-footer {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding-top: 10px !important;
+            margin-top: auto !important;
+        }
+
+        /* Mini dots inside card */
+        .him-card-dots {
+            display: flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+        }
+
+        .him-card-dot {
+            width: 9px !important;
+            height: 9px !important;
+            border-radius: 999px !important;
+            background: #d4d4d8 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .him-card-dot.active {
+            width: 26px !important;
+            background: #e05c00 !important;
+            box-shadow: 0 0 10px rgba(224, 92, 0, 0.4) !important;
+        }
+
+        /* Detail Button inside each card */
+        .him-detail-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 10px 22px !important;
+            border-radius: 999px !important;
+            border: none !important;
+            background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
+            color: #fff !important;
+            cursor: pointer !important;
+            box-shadow: 0 4px 16px rgba(224, 92, 0, 0.38) !important;
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.02em !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .him-detail-btn:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
+        }
+
+        @media (max-width: 640px) {
+            .him-services-deck-wrap {
+                max-width: 100% !important;
+            }
+            .him-card-title,
+            .him-card-title.text-heading-4 {
+                font-size: 1.5rem !important;
+            }
+            .him-card-desc,
+            .him-card-desc p,
+            .him-card-desc.text-paragraph-medium,
+            .him-card-desc.text-paragraph-medium p {
+                font-size: 1.02rem !important;
+            }
+        }
+    </style>\n`;
+
+// 1. Update styleBlock in head
+if (html.includes('id="him-services-style"')) {
+  html = html.replace(/<style id="him-services-style">[\s\S]*?<\/style>/, CSS_RULES.trim());
+} else {
+  html = html.replace('</head>', `${CSS_RULES}</head>`);
+}
+
+// 2. Replace single card with the 4 Separate Cards Deck in HTML
+const deckHTML = `<div aria-live="polite"
+    class="him-services-deck-wrap tablet:max-w-100 col-span-full flex w-full flex-col gap-4 justify-self-end him-in-view">
+    <!-- Top 4 interactive tabs -->
+    <div class="him-tabs-grid" role="tablist" aria-label="Services Navigation">
+        <button type="button" role="tab" aria-selected="true" class="him-tab-btn active" title="Consulting" data-tab="0">
+            <span class="him-tab-num">01</span><span class="him-tab-title">Consulting</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="him-tab-btn" title="Tech Solutions" data-tab="1">
+            <span class="him-tab-num">02</span><span class="him-tab-title">Tech Solutions</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="him-tab-btn" title="Recommender" data-tab="2">
+            <span class="him-tab-num">03</span><span class="him-tab-title">Recommender</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="him-tab-btn" title="Labs / Research" data-tab="3">
+            <span class="him-tab-num">04</span><span class="him-tab-title">Labs / Research</span>
+        </button>
+    </div>
+
+    <!-- Cards Deck: 4 Separate Physical Cards -->
+    <div class="him-cards-deck">
+        <!-- Card 01 -->
+        <div class="him-service-card is-active" data-card-index="0" data-is-active="true">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">01 • Consulting</span>
+                </div>
+                <span class="him-step-badge">01 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Knowledge based consulting</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Design and manufacturing intelligence: product improvements that reduce part
+                    count and cost, engineering problem solving through analysis, optimum part
+                    handling solutions, and automation with PLCs, sensors and actuators.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot active"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="0" aria-label="Explore Specs for Knowledge based consulting" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="him-service-card is-next" data-card-index="1" data-is-active="false">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">02 • Tech Solutions</span>
+                </div>
+                <span class="him-step-badge">02 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Technology Solutions</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Robotics and Internet of Things: industrial, commercial and defence / nuclear
+                    applications, sensor selection with circuitry for data capture, and data
+                    analytics from transformation to machine-learning insight.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot active"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="1" aria-label="Explore Specs for Technology Solutions" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="him-service-card is-next" data-card-index="2" data-is-active="false">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">03 • Recommender</span>
+                </div>
+                <span class="him-step-badge">03 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Recommender Systems</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Manufacturing and assembly risk prediction, engineering de-skilling to reduce
+                    human error, and anomaly detection with actionable early warning of
+                    failures.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot active"></span>
+                    <span class="him-card-dot"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="2" aria-label="Explore Specs for Recommender Systems" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 04 -->
+        <div class="him-service-card is-next" data-card-index="3" data-is-active="false">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">04 • Labs / Research</span>
+                </div>
+                <span class="him-step-badge">04 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Labs / Research</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Gesture recognition for intuitive interfaces, visual inspection with camera,
+                    laser and IR sensors, and custom AI that combines sensors and data into
+                    adaptive systems.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot active"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="3" aria-label="Explore Specs for Labs / Research" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>`;
+
+// Replace whatever is currently in content/index.html between aria-live="polite" and the closing tag
+const oldCardRegex = /<div aria-live="polite"\s+class="(?:him-services-card|him-services-deck-wrap)[\s\S]*?<\/div>\s*<\/div>\s*(?:<\/div>\s*)?(?=<ul|<\/div>\s*<\/div>\s*<\/section>)/;
+if (oldCardRegex.test(html)) {
+  html = html.replace(oldCardRegex, deckHTML);
+} else {
+  // Fallback: replace from <div aria-live="polite" up to the specs button / ul
+  const start = html.indexOf('<div aria-live="polite"');
+  if (start !== -1) {
+    const endMarker = '</button>\n                        </div>';
+    const end = html.indexOf(endMarker, start);
+    if (end !== -1) {
+      html = html.substring(0, start) + deckHTML + html.substring(end + endMarker.length);
+    }
+  }
+}
+
+// Also remove old CarouselDots <ul> if still directly after
+html = html.replace(/<ul class="flex gap-0\.75">[\s\S]*?<\/ul>\s*(?:<button data-him-detail="true"[\s\S]*?<\/button>\s*<\/div>)?/, '');
+
+// 3. Interactive scroll & tab script
+const scrollSyncScript = `<script id="him-services-scroll-sync">
+(function() {
+  function init() {
+    var sec = document.querySelector('section.h-\\\\[400lvh\\\\]') || document.querySelector('section.h-\\[400lvh\\]');
+    var deck = document.querySelector('.him-services-deck-wrap');
+    if (!sec || !deck) return;
+
+    // Trigger deck entrance once reached
+    var obs = new IntersectionObserver(function(e) {
+      if (e[0].isIntersecting) {
+        deck.classList.add('him-in-view');
+        obs.disconnect();
+      }
+    }, { threshold: 0.05 });
+    obs.observe(sec);
+
+    // Sync active card and tab as user scrolls through the 400lvh section
+    function onScroll() {
+      var rect = sec.getBoundingClientRect();
+      var total = sec.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      var progress = Math.max(0, Math.min(1, -rect.top / total));
+      var activeIdx = Math.min(3, Math.max(0, Math.floor(progress * 4)));
+
+      var cards = document.querySelectorAll('.him-service-card');
+      var tabs = document.querySelectorAll('.him-tab-btn');
+
+      cards.forEach(function(c, i) {
+        c.classList.remove('is-active', 'is-next', 'is-prev');
+        if (i === activeIdx) {
+          c.classList.add('is-active');
+        } else if (i > activeIdx) {
+          c.classList.add('is-next');
+        } else {
+          c.classList.add('is-prev');
+        }
+      });
+
+      tabs.forEach(function(t, i) {
+        if (i === activeIdx) {
+          t.classList.add('active');
+          t.setAttribute('aria-selected', 'true');
+        } else {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Tab click smooth scroll to service
+    document.addEventListener('click', function(e) {
+      var tabBtn = e.target.closest('.him-tab-btn');
+      if (tabBtn && tabBtn.hasAttribute('data-tab')) {
+        var idx = parseInt(tabBtn.getAttribute('data-tab'), 10);
+        var rect = sec.getBoundingClientRect();
+        var total = sec.offsetHeight - window.innerHeight;
+        var targetY = window.scrollY + rect.top + (total * (idx / 4)) + 10;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>`;
+
+if (html.includes('id="him-services-inview"')) {
+  html = html.replace(/<script id="him-services-inview">[\s\S]*?<\/script>\s*/, '');
+}
+
+if (!html.includes('id="him-services-scroll-sync"')) {
+  html = html.replace('</body>', `${scrollSyncScript}\n</body>`);
+} else {
+  html = html.replace(/<script id="him-services-scroll-sync">[\s\S]*?<\/script>/, scrollSyncScript);
+}
+
+fs.writeFileSync(htmlPath, html, 'utf8');
+console.log('[patch-html] Successfully updated content/index.html with separate cards deck & scroll animation');

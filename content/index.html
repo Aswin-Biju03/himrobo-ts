@@ -61,6 +61,293 @@
     <link rel="icon" href="/favicon.svg" sizes="96x96" type="image/svg" />
     <link rel="icon" href="/favicon.svg" sizes="192x192" type="image/svg" />
     <script src="/assets/static/chunks/0cz1d0mv5g_q7.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6" noModule=""></script>
+    <style>div.flex.justify-between.laptop\:px-\[inherit\],.laptop\:px-\[inherit\]>span{visibility:hidden!important;opacity:0!important}</style>
+    <style id="him-services-style">
+        /* --- HIM Robotics: Separate Services Cards & Fly-In Animation --- */
+        .him-services-deck-wrap {
+            position: relative !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            width: 100% !important;
+            max-width: 540px !important;
+            margin-bottom: 32px !important;
+            justify-self: end !important;
+            grid-column: 1 / -1 !important;
+            z-index: 10 !important;
+            opacity: 0;
+            transform: translate3d(80px, 0, 0);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            will-change: transform, opacity;
+        }
+
+        .him-services-deck-wrap.him-in-view {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) !important;
+        }
+
+        /* 4 Interactive Service Tabs (top of cards) */
+        .him-tabs-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 10px !important;
+            width: 100% !important;
+        }
+
+        .him-tab-btn {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 11px 16px !important;
+            border-radius: 12px !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            text-align: left !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            color: #3f3f46 !important;
+            outline: none !important;
+        }
+
+        .him-tab-btn:hover {
+            background: #ffffff !important;
+            color: #e05c00 !important;
+            border-color: #e05c00 !important;
+            box-shadow: 0 2px 10px rgba(224, 92, 0, 0.18) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        .him-tab-btn.active {
+            background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
+            color: #ffffff !important;
+            border-color: #e05c00 !important;
+            box-shadow: 0 4px 14px rgba(224, 92, 0, 0.4) !important;
+            transform: translateY(-2px) scale(1.02) !important;
+        }
+
+        .him-tab-num {
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.04em !important;
+            opacity: 0.9 !important;
+        }
+
+        .him-tab-title {
+            flex: 1 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+        }
+
+        /* Cards Stack Deck Area */
+        .him-cards-deck {
+            position: relative !important;
+            display: grid !important;
+            grid-template-areas: "card" !important;
+            width: 100% !important;
+            min-height: 330px !important;
+            perspective: 1200px !important;
+        }
+
+        /* Individual Separate Service Card */
+        .him-service-card {
+            grid-area: card !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(24px) !important;
+            -webkit-backdrop-filter: blur(24px) !important;
+            border: 1.5px solid rgba(224, 92, 0, 0.35) !important;
+            border-top: 5px solid #e05c00 !important;
+            border-radius: 22px !important;
+            box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.2), 0 0 32px rgba(224, 92, 0, 0.14) !important;
+            padding: 28px 32px !important;
+            will-change: transform, opacity;
+            transform-origin: center right !important;
+        }
+
+        /* ========================================================
+           SEPARATE CARDS ANIMATE FROM SIDE ONE BY ONE ON SCROLL
+           ======================================================== */
+
+        /* Active Card: Slid into place from side, fully visible & interactive */
+        .him-service-card.is-active {
+            transform: translate3d(0, 0, 0) scale(1) !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            z-index: 10 !important;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.3s ease !important;
+        }
+
+        /* Next Cards (upcoming): waiting to the side (off to the right) */
+        .him-service-card.is-next {
+            transform: translate3d(120%, 0, 0) scale(0.95) !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            z-index: 15 !important;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        /* Previous Cards (scrolled past): recessed back into a neat stack */
+        .him-service-card.is-prev {
+            transform: translate3d(-24px, -12px, 0) scale(0.95) !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        /* Card Header */
+        .him-card-header {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding-bottom: 12px !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .him-live-dot {
+            width: 9px !important;
+            height: 9px !important;
+            background-color: #e05c00 !important;
+            border-radius: 999px !important;
+            display: inline-block !important;
+            box-shadow: 0 0 10px #e05c00 !important;
+            animation: himDotPulse 1.6s infinite ease-in-out !important;
+        }
+
+        @keyframes himDotPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+
+        .him-badge-text {
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.08em !important;
+            text-transform: uppercase !important;
+            color: #e05c00 !important;
+        }
+
+        .him-step-badge {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.06em !important;
+            color: #52525b !important;
+            background: rgba(0, 0, 0, 0.05) !important;
+            padding: 4px 12px !important;
+            border-radius: 999px !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* Card Title */
+        .him-card-title,
+        .him-card-title.text-heading-4 {
+            font-size: 1.85rem !important;
+            font-weight: 800 !important;
+            line-height: 1.25 !important;
+            color: #111827 !important;
+            letter-spacing: -0.025em !important;
+            margin: 0 !important;
+        }
+
+        /* Card Description */
+        .him-card-desc,
+        .him-card-desc p,
+        .him-card-desc.text-paragraph-medium,
+        .him-card-desc.text-paragraph-medium p {
+            font-size: 1.15rem !important;
+            line-height: 1.68 !important;
+            color: #374151 !important;
+            font-weight: 450 !important;
+            flex: 1 !important;
+            margin: 0 !important;
+        }
+
+        /* Card Footer */
+        .him-card-footer {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding-top: 10px !important;
+            margin-top: auto !important;
+        }
+
+        /* Mini dots inside card */
+        .him-card-dots {
+            display: flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+        }
+
+        .him-card-dot {
+            width: 9px !important;
+            height: 9px !important;
+            border-radius: 999px !important;
+            background: #d4d4d8 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .him-card-dot.active {
+            width: 26px !important;
+            background: #e05c00 !important;
+            box-shadow: 0 0 10px rgba(224, 92, 0, 0.4) !important;
+        }
+
+        /* Detail Button inside each card */
+        .him-detail-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 10px 22px !important;
+            border-radius: 999px !important;
+            border: none !important;
+            background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
+            color: #fff !important;
+            cursor: pointer !important;
+            box-shadow: 0 4px 16px rgba(224, 92, 0, 0.38) !important;
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.02em !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .him-detail-btn:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
+        }
+
+        @media (max-width: 640px) {
+            .him-services-deck-wrap {
+                max-width: 100% !important;
+            }
+            .him-card-title,
+            .him-card-title.text-heading-4 {
+                font-size: 1.5rem !important;
+            }
+            .him-card-desc,
+            .him-card-desc p,
+            .him-card-desc.text-paragraph-medium,
+            .him-card-desc.text-paragraph-medium p {
+                font-size: 1.02rem !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -226,7 +513,7 @@
                                 pathLength="1"></path>
                         </g>
                     </svg></span>
-                <div class="flex justify-between laptop:px-[inherit]" aria-hidden="true"><span
+                <div class="flex justify-between laptop:px-[inherit]" style="visibility:hidden !important;opacity:0 !important;" aria-hidden="true"><span
                         class="w-[32%] rounded-full bg-white aspect-2/5 z-behind-content"
                         style="transform:translateY(-22%)"></span><span
                         class="w-[32%] rounded-full bg-white mt-[6.4%] aspect-square self-start z-above-content"
@@ -429,81 +716,150 @@
                                             class="tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-black"
                                             style="background-color:#FFFFFF">provide</span></span></span></span></h2>
                         <div aria-live="polite"
-                            class="tablet:max-w-100 rounded-small col-span-full flex w-full flex-col gap-8 justify-self-end bg-white p-8">
-                            <div class="grid-pile">
-                                <div data-is-active="true"
-                                    class="tablet:gap-6 invisible flex flex-col gap-4 opacity-0 transition-[opacity,visibility] duration-200 ease-in-out data-[is-active=true]:visible data-[is-active=true]:opacity-100 motion-reduce:transition-none">
-                                    <h3 class="text-heading-4">Knowledge based consulting</h3>
-                                    <div class="text-paragraph-medium">
-                                        <p>Design and manufacturing intelligence: product improvements that reduce part
-                                            count and cost, engineering problem solving through analysis, optimum part
-                                            handling solutions, and automation with PLCs, sensors and actuators.</p>
-                                    </div>
-                                </div>
-                                <div data-is-active="false"
-                                    class="tablet:gap-6 invisible flex flex-col gap-4 opacity-0 transition-[opacity,visibility] duration-200 ease-in-out data-[is-active=true]:visible data-[is-active=true]:opacity-100 motion-reduce:transition-none">
-                                    <h3 class="text-heading-4">Technology Solutions</h3>
-                                    <div class="text-paragraph-medium">
-                                        <p>Robotics and Internet of Things: industrial, commercial and defence / nuclear
-                                            applications, sensor selection with circuitry for data capture, and data
-                                            analytics from transformation to machine-learning insight.</p>
-                                    </div>
-                                </div>
-                                <div data-is-active="false"
-                                    class="tablet:gap-6 invisible flex flex-col gap-4 opacity-0 transition-[opacity,visibility] duration-200 ease-in-out data-[is-active=true]:visible data-[is-active=true]:opacity-100 motion-reduce:transition-none">
-                                    <h3 class="text-heading-4">Recommender Systems</h3>
-                                    <div class="text-paragraph-medium">
-                                        <p>Manufacturing and assembly risk prediction, engineering de-skilling to reduce
-                                            human error, and anomaly detection with actionable early warning of
-                                            failures.</p>
-                                    </div>
-                                </div>
-                                <div data-is-active="false"
-                                    class="tablet:gap-6 invisible flex flex-col gap-4 opacity-0 transition-[opacity,visibility] duration-200 ease-in-out data-[is-active=true]:visible data-[is-active=true]:opacity-100 motion-reduce:transition-none">
-                                    <h3 class="text-heading-4">Labs / Research</h3>
-                                    <div class="text-paragraph-medium">
-                                        <p>Gesture recognition for intuitive interfaces, visual inspection with camera,
-                                            laser and IR sensors, and custom AI that combines sensors and data into
-                                            adaptive systems.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <ul class="flex gap-0.75">
-                                <li><button type="button" aria-label="Show Knowledge based consulting"
-                                        aria-current="true" aria-disabled="true"
-                                        class="group relative flex cursor-pointer items-center after:absolute after:-inset-x-0.25 after:-inset-y-3.5 after:content-[&#x27;&#x27;] aria-disabled:cursor-default"><span
-                                            data-is-active="true" data-is-before-active="false"
-                                            class="bg-grey-100 tablet:h-4 tablet:w-4 data-[is-active=true]:tablet:w-20 data-[is-active=true]:laptop:w-31 data-[is-before-active=true]:bg-accent-primary h-3 w-3 overflow-clip rounded-full transition-[width,opacity,background-color] duration-200 ease-in-out group-hover:data-[is-active=false]:opacity-50 data-[is-active=true]:w-15 motion-reduce:transition-none"><span
-                                                data-is-active="true" data-is-before-active="false"
-                                                class="bg-accent-primary block h-full w-full rounded-full opacity-0 transition-opacity delay-0 duration-200 ease-in-out data-[is-active=true]:opacity-100 data-[is-active=true]:duration-0 data-[is-before-active=true]:delay-200 data-[is-before-active=true]:duration-0 motion-reduce:transition-none"
-                                                style="transform:translateX(-100%)"></span></span></button></li>
-                                <li><button type="button" aria-label="Show Technology Solutions" aria-current="false"
-                                        aria-disabled="false"
-                                        class="group relative flex cursor-pointer items-center after:absolute after:-inset-x-0.25 after:-inset-y-3.5 after:content-[&#x27;&#x27;] aria-disabled:cursor-default"><span
-                                            data-is-active="false" data-is-before-active="false"
-                                            class="bg-grey-100 tablet:h-4 tablet:w-4 data-[is-active=true]:tablet:w-20 data-[is-active=true]:laptop:w-31 data-[is-before-active=true]:bg-accent-primary h-3 w-3 overflow-clip rounded-full transition-[width,opacity,background-color] duration-200 ease-in-out group-hover:data-[is-active=false]:opacity-50 data-[is-active=true]:w-15 motion-reduce:transition-none"><span
-                                                data-is-active="false" data-is-before-active="false"
-                                                class="bg-accent-primary block h-full w-full rounded-full opacity-0 transition-opacity delay-0 duration-200 ease-in-out data-[is-active=true]:opacity-100 data-[is-active=true]:duration-0 data-[is-before-active=true]:delay-200 data-[is-before-active=true]:duration-0 motion-reduce:transition-none"
-                                                style="transform:translateX(-100%)"></span></span></button></li>
-                                <li><button type="button" aria-label="Show Recommender Systems" aria-current="false"
-                                        aria-disabled="false"
-                                        class="group relative flex cursor-pointer items-center after:absolute after:-inset-x-0.25 after:-inset-y-3.5 after:content-[&#x27;&#x27;] aria-disabled:cursor-default"><span
-                                            data-is-active="false" data-is-before-active="false"
-                                            class="bg-grey-100 tablet:h-4 tablet:w-4 data-[is-active=true]:tablet:w-20 data-[is-active=true]:laptop:w-31 data-[is-before-active=true]:bg-accent-primary h-3 w-3 overflow-clip rounded-full transition-[width,opacity,background-color] duration-200 ease-in-out group-hover:data-[is-active=false]:opacity-50 data-[is-active=true]:w-15 motion-reduce:transition-none"><span
-                                                data-is-active="false" data-is-before-active="false"
-                                                class="bg-accent-primary block h-full w-full rounded-full opacity-0 transition-opacity delay-0 duration-200 ease-in-out data-[is-active=true]:opacity-100 data-[is-active=true]:duration-0 data-[is-before-active=true]:delay-200 data-[is-before-active=true]:duration-0 motion-reduce:transition-none"
-                                                style="transform:translateX(-100%)"></span></span></button></li>
-                                <li><button type="button" aria-label="Show Labs / Research" aria-current="false"
-                                        aria-disabled="false"
-                                        class="group relative flex cursor-pointer items-center after:absolute after:-inset-x-0.25 after:-inset-y-3.5 after:content-[&#x27;&#x27;] aria-disabled:cursor-default"><span
-                                            data-is-active="false" data-is-before-active="false"
-                                            class="bg-grey-100 tablet:h-4 tablet:w-4 data-[is-active=true]:tablet:w-20 data-[is-active=true]:laptop:w-31 data-[is-before-active=true]:bg-accent-primary h-3 w-3 overflow-clip rounded-full transition-[width,opacity,background-color] duration-200 ease-in-out group-hover:data-[is-active=false]:opacity-50 data-[is-active=true]:w-15 motion-reduce:transition-none"><span
-                                                data-is-active="false" data-is-before-active="false"
-                                                class="bg-accent-primary block h-full w-full rounded-full opacity-0 transition-opacity delay-0 duration-200 ease-in-out data-[is-active=true]:opacity-100 data-[is-active=true]:duration-0 data-[is-before-active=true]:delay-200 data-[is-before-active=true]:duration-0 motion-reduce:transition-none"
-                                                style="transform:translateX(-100%)"></span></span></button></li>
-                            </ul>
-                        </div>
-                    </div>
+    class="him-services-deck-wrap tablet:max-w-100 col-span-full flex w-full flex-col gap-4 justify-self-end him-in-view">
+    <!-- Top 4 interactive tabs -->
+    <div class="him-tabs-grid" role="tablist" aria-label="Services Navigation">
+        <button type="button" role="tab" aria-selected="true" class="him-tab-btn active" title="Consulting" data-tab="0">
+            <span class="him-tab-num">01</span><span class="him-tab-title">Consulting</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="him-tab-btn" title="Tech Solutions" data-tab="1">
+            <span class="him-tab-num">02</span><span class="him-tab-title">Tech Solutions</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="him-tab-btn" title="Recommender" data-tab="2">
+            <span class="him-tab-num">03</span><span class="him-tab-title">Recommender</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="him-tab-btn" title="Labs / Research" data-tab="3">
+            <span class="him-tab-num">04</span><span class="him-tab-title">Labs / Research</span>
+        </button>
+    </div>
+
+    <!-- Cards Deck: 4 Separate Physical Cards -->
+    <div class="him-cards-deck">
+        <!-- Card 01 -->
+        <div class="him-service-card is-active" data-card-index="0" data-is-active="true">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">01 • Consulting</span>
+                </div>
+                <span class="him-step-badge">01 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Knowledge based consulting</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Design and manufacturing intelligence: product improvements that reduce part
+                    count and cost, engineering problem solving through analysis, optimum part
+                    handling solutions, and automation with PLCs, sensors and actuators.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot active"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="0" aria-label="Explore Specs for Knowledge based consulting" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="him-service-card is-next" data-card-index="1" data-is-active="false">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">02 • Tech Solutions</span>
+                </div>
+                <span class="him-step-badge">02 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Technology Solutions</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Robotics and Internet of Things: industrial, commercial and defence / nuclear
+                    applications, sensor selection with circuitry for data capture, and data
+                    analytics from transformation to machine-learning insight.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot active"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="1" aria-label="Explore Specs for Technology Solutions" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="him-service-card is-next" data-card-index="2" data-is-active="false">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">03 • Recommender</span>
+                </div>
+                <span class="him-step-badge">03 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Recommender Systems</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Manufacturing and assembly risk prediction, engineering de-skilling to reduce
+                    human error, and anomaly detection with actionable early warning of
+                    failures.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot active"></span>
+                    <span class="him-card-dot"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="2" aria-label="Explore Specs for Recommender Systems" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 04 -->
+        <div class="him-service-card is-next" data-card-index="3" data-is-active="false">
+            <div class="him-card-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="him-live-dot"></span>
+                    <span class="him-badge-text">04 • Labs / Research</span>
+                </div>
+                <span class="him-step-badge">04 / 04</span>
+            </div>
+            <h3 class="him-card-title text-heading-4">Labs / Research</h3>
+            <div class="him-card-desc text-paragraph-medium">
+                <p>Gesture recognition for intuitive interfaces, visual inspection with camera,
+                    laser and IR sensors, and custom AI that combines sensors and data into
+                    adaptive systems.</p>
+            </div>
+            <div class="him-card-footer">
+                <div class="him-card-dots">
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot"></span>
+                    <span class="him-card-dot active"></span>
+                </div>
+                <button type="button" class="him-detail-btn" data-him-detail="3" aria-label="Explore Specs for Labs / Research" title="Explore Specs">
+                    <span>Explore Specs</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div></div>
                 </div>
             </section>
             <section class="grid-pile aspect-2/1">
@@ -784,6 +1140,78 @@
     <script>self.__next_f.push([1, "14:[\"$\",\"header\",null,{\"className\":\"z-header px-gutter-outer gap-x-gutter-inner pointer-events-none fixed inset-x-0 top-0 flex items-start justify-between py-(--header-padding-block) transition-opacity delay-350 duration-350 ease-(--ease-in-out) motion-reduce:transition-none [[data-game=playing]_\u0026]:opacity-0 [[data-game=playing]_\u0026]:delay-0\",\"children\":[[\"$\",\"$L2e\",null,{\"className\":\"pointer-events-auto\",\"aria-label\":\"Go to HIM Robotics home\",\"children\":[\"$\",\"svg\",null,{\"className\":\"h-16 w-auto\",\"viewBox\":\"0 0 80 64\",\"fill\":\"none\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",null,{\"fill\":\"currentcolor\",\"d\":\"M25.6 51.2V12.8C25.6 5.73 19.87 0 12.8 0S0 5.73 0 12.8v38.4C0 58.27 5.73 64 12.8 64s12.8-5.73 12.8-12.8Z\"}],[\"$\",\"path\",null,{\"fill\":\"currentcolor\",\"d\":\"M0 38.4h80V25.6H0Z\"}],[\"$\",\"path\",null,{\"fill\":\"currentcolor\",\"d\":\"M80 51.2V12.8C80 5.73 74.27 0 67.2 0c-7.069 0-12.8 5.73-12.8 12.8v38.4c0 7.07 5.731 12.8 12.8 12.8C74.27 64 80 58.27 80 51.2Z\"}]]}]}],[\"$\",\"nav\",null,{\"children\":[\"$\",\"ul\",null,{\"className\":\"tablet:gap-2 flex flex-wrap items-end justify-end gap-1\",\"children\":[[\"$\",\"li\",\"0\",{\"children\":[\"$\",\"a\",null,{\"ref\":\"$undefined\",\"href\":\"mailto:sales@himrobo.com\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"aria-disabled\":\"$undefined\",\"className\":\"group grid-pile text-button bg-accent-primary h-10 w-fit cursor-pointer items-center overflow-clip rounded-full text-white [--outline-offset:var(--outline-offset-inset)] pointer-events-auto\",\"children\":[[[\"$\",\"span\",\"0\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-tertiary delay-0\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",\"1\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-secondary delay-50\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",\"2\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-black delay-120\",\"aria-hidden\":\"true\"}]],[\"$\",\"span\",null,{\"className\":\"relative justify-self-center px-4\",\"children\":\"Join us\"}]]}]}],[\"$\",\"li\",\"1\",{\"children\":[\"$\",\"$L33\",null,{\"children\":[[\"$\",\"$L34\",null,{\"aria-disabled\":\"$undefined\",\"className\":\"group grid-pile text-button bg-accent-primary h-10 w-fit cursor-pointer items-center overflow-clip rounded-full text-white [--outline-offset:var(--outline-offset-inset)] pointer-events-auto\",\"children\":[[[\"$\",\"span\",\"0\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-tertiary delay-0\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",\"1\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-secondary delay-50\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",\"2\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-black delay-120\",\"aria-hidden\":\"true\"}]],[\"$\",\"span\",null,{\"className\":\"relative justify-self-center px-4\",\"children\":\"Contact\"}]]}],[\"$\",\"$L35\",null,{\"address\":\"Pune, India\",\"phone\":{\"label\":\"+91-8975758372\",\"link\":{\"href\":\"tel:+918975758372\",\"isExternal\":true}},\"email\":{\"label\":\"sales@himrobo.com\",\"link\":{\"href\":\"mailto:sales@himrobo.com\",\"isExternal\":true}},\"title\":\"Contact us\",\"addressLabel\":\"Address\",\"phoneNumberLabel\":\"Phone number\",\"emailLabel\":\"Email\",\"sendEmailLabel\":\"Send email\",\"copyAddressLabel\":\"Copy Address\",\"copyAddressCopiedLabel\":\"Copied!\",\"closeLabel\":\"Close\"}]]}]}]]}]}]]}]\n"])</script>
     <script>self.__next_f.push([1, "36:I[99912,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"CookieSettingsButton\"]\n37:I[65046,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"IconMark\"]\n2f:[\"$\",\"a\",null,{\"ref\":\"$undefined\",\"href\":\"mailto:sales@himrobo.com\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"sales@himrobo.com\"}]\n30:[\"$\",\"div\",null,{\"className\":\"tablet:gap-2 laptop:flex-row laptop:gap-8 flex flex-col gap-3\",\"children\":[[\"$\",\"nav\",null,{\"children\":[\"$\",\"ul\",null,{\"className\":\"tablet:gap-2 laptop:flex-row laptop:gap-8 flex flex-col gap-3\",\"children\":[[[\"$\",\"li\",\"0\",{\"children\":[\"$\",\"$L19\",null,{\"ref\":\"$undefined\",\"href\":\"/privacy\",\"className\":\"hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"Privacy\"}]}],[\"$\",\"li\",\"1\",{\"children\":[\"$\",\"$L19\",null,{\"ref\":\"$undefined\",\"href\":\"/terms-of-use\",\"className\":\"hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"Terms\"}]}]],[\"$\",\"li\",null,{\"children\":[\"$\",\"$L36\",null,{\"className\":\"hover:text-accent-primary cursor-pointer text-left transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"Your Privacy Choices\"}]}]]}]}],[\"$\",\"p\",null,{\"children\":\"© HIM Robotics 2026\"}]]}]\n31:[\"$\",\"a\",null,{\"ref\":\"$undefined\",\"href\":\"mailto:sales@himrobo.com\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"sales@himrobo.com\"}]\n32:[\"$\",\"div\",null,{\"className\":\"tablet:gap-2 laptop:flex-row laptop:gap-8 flex flex-col gap-3\",\"children\":[[\"$\",\"nav\",null,{\"children\":[\"$\",\"ul\",null,{\"className\":\"tablet:gap-2 laptop:flex-row laptop:gap-8 flex flex-col gap-3\",\"children\":[[[\"$\",\"li\",\"0\",{\"children\":[\"$\",\"$L19\",null,{\"ref\":\"$undefined\",\"href\":\"/privacy\",\"className\":\"hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"Privacy\"}]}],[\"$\",\"li\",\"1\",{\"children\":[\"$\",\"$L19\",null,{\"ref\":\"$undefined\",\"href\":\"/terms-of-use\",\"className\":\"hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"Terms\"}]}]],[\"$\",\"li\",null,{\"children\":[\"$\",\"$L36\",null,{\"className\":\"hover:text-accent-primary cursor-pointer text-left transition-colors duration-200 ease-linear motion-reduce:transition-none\",\"children\":\"Your Privacy Choices\"}]}]]}]}],[\"$\",\"p\",null,{\"children\":\"© HIM Robotics 2026\"}]]}]\n8:null\n"])</script>
     <script>self.__next_f.push([1, "d:[[\"$\",\"title\",\"0\",{\"children\":\"Home | HIM Robotics\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"HIM Robotics provides expert technology solutions aiming to improve engineering productivity and reduce product cost.\"}],[\"$\",\"meta\",\"2\",{\"property\":\"og:title\",\"content\":\"Home\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:description\",\"content\":\"HIM Robotics provides expert technology solutions aiming to improve engineering productivity and reduce product cost.\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:site_name\",\"content\":\"HIM Robotics\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:locale\",\"content\":\"en\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:image\",\"content\":\"/images/share-image.png\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"8\",{\"property\":\"og:image:height\",\"content\":\"630\"}],[\"$\",\"meta\",\"9\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"10\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"11\",{\"name\":\"twitter:title\",\"content\":\"Home\"}],[\"$\",\"meta\",\"12\",{\"name\":\"twitter:description\",\"content\":\"HIM Robotics provides expert technology solutions aiming to improve engineering productivity and reduce product cost.\"}],[\"$\",\"meta\",\"13\",{\"name\":\"twitter:image\",\"content\":\"/images/share-image.png\"}],[\"$\",\"meta\",\"14\",{\"name\":\"twitter:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"15\",{\"name\":\"twitter:image:height\",\"content\":\"630\"}],[\"$\",\"link\",\"16\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\",\"sizes\":\"16x16\",\"type\":\"image/svg\"}],[\"$\",\"link\",\"17\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\",\"sizes\":\"32x32\",\"type\":\"image/svg\"}],[\"$\",\"link\",\"18\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\",\"sizes\":\"96x96\",\"type\":\"image/svg\"}],[\"$\",\"link\",\"19\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\",\"sizes\":\"192x192\",\"type\":\"image/svg\"}],[\"$\",\"$L37\",\"20\",{}]]\n"])</script>
+<script id="him-services-scroll-sync">
+(function() {
+  function init() {
+    var sec = document.querySelector('section.h-\\[400lvh\\]') || document.querySelector('section.h-\[400lvh\]');
+    var deck = document.querySelector('.him-services-deck-wrap');
+    if (!sec || !deck) return;
+
+    // Trigger deck entrance once reached
+    var obs = new IntersectionObserver(function(e) {
+      if (e[0].isIntersecting) {
+        deck.classList.add('him-in-view');
+        obs.disconnect();
+      }
+    }, { threshold: 0.05 });
+    obs.observe(sec);
+
+    // Sync active card and tab as user scrolls through the 400lvh section
+    function onScroll() {
+      var rect = sec.getBoundingClientRect();
+      var total = sec.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      var progress = Math.max(0, Math.min(1, -rect.top / total));
+      var activeIdx = Math.min(3, Math.max(0, Math.floor(progress * 4)));
+
+      var cards = document.querySelectorAll('.him-service-card');
+      var tabs = document.querySelectorAll('.him-tab-btn');
+
+      cards.forEach(function(c, i) {
+        c.classList.remove('is-active', 'is-next', 'is-prev');
+        if (i === activeIdx) {
+          c.classList.add('is-active');
+        } else if (i > activeIdx) {
+          c.classList.add('is-next');
+        } else {
+          c.classList.add('is-prev');
+        }
+      });
+
+      tabs.forEach(function(t, i) {
+        if (i === activeIdx) {
+          t.classList.add('active');
+          t.setAttribute('aria-selected', 'true');
+        } else {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Tab click smooth scroll to service
+    document.addEventListener('click', function(e) {
+      var tabBtn = e.target.closest('.him-tab-btn');
+      if (tabBtn && tabBtn.hasAttribute('data-tab')) {
+        var idx = parseInt(tabBtn.getAttribute('data-tab'), 10);
+        var rect = sec.getBoundingClientRect();
+        var total = sec.offsetHeight - window.innerHeight;
+        var targetY = window.scrollY + rect.top + (total * (idx / 4)) + 10;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 
 </html>

@@ -41,7 +41,20 @@ if (fs.existsSync(srcDir)) {
   if (fs.existsSync(chunk2t)) {
     let code = fs.readFileSync(chunk2t, 'utf8');
     code = code.replace('qualities:[90],path:"/_next/image",loader:"default"', 'qualities:[90],path:"/local-image",loader:"default"');
+    code = code.replace('?(i=(0,s.mergeClassNames)("w-[32%] rounded-full bg-white",g,d)', '?(i=(0,s.mergeClassNames)("w-[32%] rounded-full bg-transparent hidden",g,d)');
     fs.writeFileSync(chunk2t, code, 'utf8');
+  }
+
+  // Ensure robotic arm scale and positioning are maintained
+  const patchArmScript = path.resolve('scripts/patch-arm.mjs');
+  if (fs.existsSync(patchArmScript)) {
+    await import('./patch-arm.mjs');
+  }
+
+  // Ensure services intro animation and visibility are maintained
+  const patchServicesScript = path.resolve('scripts/patch-services.mjs');
+  if (fs.existsSync(patchServicesScript)) {
+    await import('./patch-services.mjs');
   }
 
   console.log(`[copy-vendor] Successfully synced assets to public/assets/static and .next/static.`);
