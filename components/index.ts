@@ -4,6 +4,12 @@ export type { HeaderProps } from './Header';
 export { default as Navbar, NAV_ITEMS } from './Navbar';
 export type { NavbarProps, NavItem } from './Navbar';
 
+export { default as Hero, HERO_SLIDES } from './Hero';
+export type { HeroProps, CarouselSlide } from './Hero';
+
+export { default as RoboticsCanvas } from './RoboticsCanvas';
+export type { RoboticsCanvasProps } from './RoboticsCanvas';
+
 export { default as About } from './About';
 export type { AboutProps } from './About';
 
