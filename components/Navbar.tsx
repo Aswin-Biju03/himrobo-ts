@@ -56,16 +56,9 @@ export default function Navbar({ className = '', items = NAV_ITEMS }: NavbarProp
     const targetEl = document.getElementById(id);
     if (!targetEl) return;
 
-    // Check for Lenis smooth scroller
-    const win = window as unknown as { __lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number }) => void }; lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number }) => void } };
-    const lenis = win.__lenis || win.lenis;
-
-    if (lenis && typeof lenis.scrollTo === 'function') {
-      lenis.scrollTo(targetEl, { offset: -90 });
-    } else {
-      const top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    // Native smooth scroll to section with navbar clearance
+    const top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top, behavior: 'smooth' });
 
     if (window.history && window.history.pushState) {
       window.history.pushState(null, '', `#${id}`);

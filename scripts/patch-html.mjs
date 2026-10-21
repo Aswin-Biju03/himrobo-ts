@@ -5,6 +5,17 @@ const htmlPath = path.resolve('content/index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const CSS_RULES = `    <style id="him-services-style">
+        /* Native Smooth Scrolling (Zero External Libraries) */
+        html {
+            scroll-behavior: smooth !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+        }
+
         /* --- HIM Robotics: Separate Services Cards & Fly-In Animation --- */
         .him-services-deck-wrap {
             position: relative !important;
@@ -382,7 +393,7 @@ html = html.replace(/<title>.*?<\/title>/, SEO_TITLE);
 // Preload primary 3D robotics arm model for immediate background fetch
 const MODEL_PRELOAD = '    <link rel="preload" href="/models/arm.glb" as="fetch" crossorigin="anonymous" />';
 if (!html.includes('href="/models/arm.glb"')) {
-  html = html.replace('data-precedence="next" />', `${MODEL_PRELOAD}\n    <link rel="stylesheet" data-precedence="next" />`);
+  html = html.replace('<link rel="stylesheet"', `${MODEL_PRELOAD}\n    <link rel="stylesheet"`);
 }
 
 const SEO_META = `    <link rel="canonical" href="https://himrobo.com/" />
@@ -758,13 +769,8 @@ const scrollSyncScript = `<script id="him-services-scroll-sync">
 
     function scrollToSection(targetEl, targetId) {
       if (!targetEl) return;
-      var lenisInstance = window.__lenis || window.lenis;
-      if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
-        lenisInstance.scrollTo(targetEl, { offset: -90 });
-      } else {
-        var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
-        window.scrollTo({ top: top, behavior: 'smooth' });
-      }
+      var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
+      window.scrollTo({ top: top, behavior: 'smooth' });
       if (window.history && window.history.pushState) {
         window.history.pushState(null, '', '#' + targetId);
       }

@@ -1,5 +1,16 @@
 /* HIM Robotics Global Styles */
 
+/* Native Smooth Scrolling (Zero External Libraries) */
+html {
+  scroll-behavior: smooth !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
 div.flex.justify-between.laptop\:px-\[inherit\],
 .laptop\:px-\[inherit\] > span {
   visibility: hidden !important;

@@ -128,14 +128,8 @@ export default function ServicesDeck({ className = '', data = SERVICES_DATA }: S
     const total = sec.offsetHeight - window.innerHeight;
     const targetY = window.scrollY + rect.top + total * (idx / data.length) + 10;
 
-    // Support Lenis smooth scroller if available
-    const win = window as unknown as { __lenis?: { scrollTo: (y: number) => void }; lenis?: { scrollTo: (y: number) => void } };
-    const lenis = win.__lenis || win.lenis;
-    if (lenis && typeof lenis.scrollTo === 'function') {
-      lenis.scrollTo(targetY);
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
+    // Native smooth scroll to tab position
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
   // Close modal on Escape key
