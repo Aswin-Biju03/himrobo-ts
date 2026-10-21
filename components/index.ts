@@ -7,6 +7,9 @@ export type { NavbarProps, NavItem } from './Navbar';
 export { default as About } from './About';
 export type { AboutProps } from './About';
 
+export { default as ServicesDeck, SERVICES_DATA } from './ServicesDeck';
+export type { ServicesDeckProps, ServiceDetail } from './ServicesDeck';
+
 export { default as CaseStudies } from './CaseStudies';
 export type { CaseStudiesProps } from './CaseStudies';
 
