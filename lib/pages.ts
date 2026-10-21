@@ -1,6 +1,6 @@
 // Shared helper: serve a captured page from content/ byte-identically.
-// Requests carrying ?_rsc=... (the original Next.js client router's data fetches)
-// get a 404, which makes the router fall back to full-page navigation.
+// Requests carrying ?_rsc=... get a 404 to make the router fall back to full-page navigation.
+// Includes ETag and 304 Not Modified validation for fast repeat views.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { NextRequest } from 'next/server';
@@ -15,12 +15,33 @@ export function servePage(request: Request | NextRequest, file: string, status: 
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
   }
-  const html = fs.readFileSync(path.join(CONTENT_DIR, file));
+
+  const filePath = path.join(CONTENT_DIR, file);
+  if (!fs.existsSync(filePath)) {
+    return new Response('File not found', { status: 404 });
+  }
+
+  const stat = fs.statSync(filePath);
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+
+  const ifNoneMatch = request.headers.get('if-none-match');
+  if (ifNoneMatch === etag) {
+    return new Response(null, {
+      status: 304,
+      headers: {
+        'etag': etag,
+        'cache-control': 'public, max-age=0, must-revalidate',
+      },
+    });
+  }
+
+  const html = fs.readFileSync(filePath);
   return new Response(html, {
     status,
     headers: {
       'content-type': 'text/html; charset=utf-8',
-      'cache-control': 'no-cache',
+      'etag': etag,
+      'cache-control': 'public, max-age=0, must-revalidate',
     },
   });
 }

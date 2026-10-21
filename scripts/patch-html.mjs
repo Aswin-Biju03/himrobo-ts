@@ -375,6 +375,70 @@ if (html.includes('id="him-services-style"')) {
   html = html.replace('</head>', `${CSS_RULES}</head>`);
 }
 
+// 1.5 Enhance SEO: title, canonical, robots, og:url, and Schema.org JSON-LD
+const SEO_TITLE = '<title>HIM Robotics - Intelligent Autonomous Solutions & AI Engineering</title>';
+html = html.replace(/<title>.*?<\/title>/, SEO_TITLE);
+
+// Preload primary 3D robotics arm model for immediate background fetch
+const MODEL_PRELOAD = '    <link rel="preload" href="/models/arm.glb" as="fetch" crossorigin="anonymous" />';
+if (!html.includes('href="/models/arm.glb"')) {
+  html = html.replace('data-precedence="next" />', `${MODEL_PRELOAD}\n    <link rel="stylesheet" data-precedence="next" />`);
+}
+
+const SEO_META = `    <link rel="canonical" href="https://himrobo.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta property="og:url" content="https://himrobo.com/" />`;
+
+if (!html.includes('rel="canonical"')) {
+  html = html.replace('<meta name="description"', `${SEO_META}\n    <meta name="description"`);
+}
+
+const JSON_LD = `    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://himrobo.com/#organization",
+          "name": "HIM Robotics",
+          "url": "https://himrobo.com",
+          "logo": "https://himrobo.com/favicon.svg",
+          "description": "HIM Robotics provides expert technology solutions aiming to improve engineering productivity and reduce product cost.",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-8975758372",
+            "contactType": "sales",
+            "email": "sales@himrobo.com",
+            "areaServed": ["IN", "EU", "US"],
+            "availableLanguage": "English"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Pune",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://himrobo.com/#website",
+          "url": "https://himrobo.com",
+          "name": "HIM Robotics",
+          "publisher": {
+            "@id": "https://himrobo.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>`;
+
+if (!html.includes('application/ld+json')) {
+  html = html.replace('</head>', `${JSON_LD}\n</head>`);
+}
+
+// Ensure og:image and twitter:image use absolute URLs (critical for Discord/WhatsApp/Slack link previews)
+html = html.replace(/content="\/images\/share-image\.png"/g, 'content="https://himrobotics.vercel.app/images/share-image.png"');
+html = html.replace(/content="Home"/g, 'content="HIM Robotics - Intelligent Autonomous Solutions"');
+
 // 2. Replace single card with the 4 Separate Cards Deck in HTML
 const deckHTML = `<div aria-live="polite"
     class="him-services-deck-wrap tablet:max-w-100 col-span-full flex w-full flex-col gap-4 justify-self-end him-in-view">

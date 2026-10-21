@@ -1,0 +1,40 @@
+import React from 'react';
+import {
+  Header,
+  Hero,
+  About,
+  ServicesDeck,
+  CaseStudies,
+  Careers,
+  Footer,
+} from '../components';
+
+export default function HomePage() {
+  return (
+    <>
+      {/* Top Floating Glass Header with Integrated Navbar */}
+      <Header />
+
+      {/* Main Content Flow */}
+      <main className="flex min-h-screen flex-col">
+        {/* Hero Section: 3D Robotics Arm Canvas, HIM ROBOTICS Wordmarks & Carousel */}
+        <Hero />
+
+        {/* About Section: Built on Industry Experience */}
+        <About />
+
+        {/* Interactive Services Deck: Separate Cards with Slide-in Animation & Modal */}
+        <ServicesDeck />
+
+        {/* Case Studies: Real-World Industry Automation Solutions */}
+        <CaseStudies />
+
+        {/* Careers: Join the HIM Robotics Innovation Team */}
+        <Careers />
+      </main>
+
+      {/* Footer: Contacts, Canvas Backdrop, Socials & Legal */}
+      <Footer />
+    </>
+  );
+}
