@@ -12,7 +12,7 @@ const CSS_RULES = `    <style id="him-services-style">
             flex-direction: column !important;
             gap: 14px !important;
             width: 100% !important;
-            max-width: 540px !important;
+            max-width: 480px !important;
             margin-bottom: 32px !important;
             justify-self: end !important;
             grid-column: 1 / -1 !important;
@@ -33,23 +33,23 @@ const CSS_RULES = `    <style id="him-services-style">
         .him-tabs-grid {
             display: grid !important;
             grid-template-columns: 1fr 1fr !important;
-            gap: 10px !important;
+            gap: 8px !important;
             width: 100% !important;
         }
 
         .him-tab-btn {
             display: flex !important;
             align-items: center !important;
-            gap: 10px !important;
-            padding: 11px 16px !important;
-            border-radius: 12px !important;
-            font-size: 13.5px !important;
+            gap: 8px !important;
+            padding: 8px 12px !important;
+            border-radius: 10px !important;
+            font-size: 12px !important;
             font-weight: 600 !important;
             cursor: pointer !important;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
             text-align: left !important;
             border: 1px solid rgba(0, 0, 0, 0.08) !important;
-            background: rgba(255, 255, 255, 0.88) !important;
+            background: rgba(255, 255, 255, 0.85) !important;
             backdrop-filter: blur(12px) !important;
             -webkit-backdrop-filter: blur(12px) !important;
             color: #3f3f46 !important;
@@ -73,7 +73,7 @@ const CSS_RULES = `    <style id="him-services-style">
         }
 
         .him-tab-num {
-            font-size: 13px !important;
+            font-size: 11px !important;
             font-weight: 800 !important;
             letter-spacing: 0.04em !important;
             opacity: 0.9 !important;
@@ -84,8 +84,7 @@ const CSS_RULES = `    <style id="him-services-style">
             white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
-            font-size: 13.5px !important;
-            font-weight: 600 !important;
+            font-size: 11.5px !important;
         }
 
         /* Cards Stack Deck Area */
@@ -94,7 +93,7 @@ const CSS_RULES = `    <style id="him-services-style">
             display: grid !important;
             grid-template-areas: "card" !important;
             width: 100% !important;
-            min-height: 330px !important;
+            min-height: 290px !important;
             perspective: 1200px !important;
         }
 
@@ -103,15 +102,15 @@ const CSS_RULES = `    <style id="him-services-style">
             grid-area: card !important;
             display: flex !important;
             flex-direction: column !important;
-            gap: 16px !important;
+            gap: 14px !important;
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(24px) !important;
             -webkit-backdrop-filter: blur(24px) !important;
             border: 1.5px solid rgba(224, 92, 0, 0.35) !important;
-            border-top: 5px solid #e05c00 !important;
-            border-radius: 22px !important;
+            border-top: 4.5px solid #e05c00 !important;
+            border-radius: 20px !important;
             box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.2), 0 0 32px rgba(224, 92, 0, 0.14) !important;
-            padding: 28px 32px !important;
+            padding: 24px 28px !important;
             will-change: transform, opacity;
             transform-origin: center right !important;
         }
@@ -159,13 +158,13 @@ const CSS_RULES = `    <style id="him-services-style">
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
-            padding-bottom: 12px !important;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+            padding-bottom: 10px !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
         }
 
         .him-live-dot {
-            width: 9px !important;
-            height: 9px !important;
+            width: 8px !important;
+            height: 8px !important;
             background-color: #e05c00 !important;
             border-radius: 999px !important;
             display: inline-block !important;
@@ -179,7 +178,7 @@ const CSS_RULES = `    <style id="him-services-style">
         }
 
         .him-badge-text {
-            font-size: 13px !important;
+            font-size: 11px !important;
             font-weight: 800 !important;
             letter-spacing: 0.08em !important;
             text-transform: uppercase !important;
@@ -187,14 +186,14 @@ const CSS_RULES = `    <style id="him-services-style">
         }
 
         .him-step-badge {
-            font-size: 13px !important;
+            font-size: 11px !important;
             font-weight: 700 !important;
             letter-spacing: 0.06em !important;
-            color: #52525b !important;
-            background: rgba(0, 0, 0, 0.05) !important;
-            padding: 4px 12px !important;
+            color: #71717a !important;
+            background: rgba(0, 0, 0, 0.04) !important;
+            padding: 3px 10px !important;
             border-radius: 999px !important;
-            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            border: 1px solid rgba(0, 0, 0, 0.06) !important;
         }
 
         /* Card Title */
@@ -212,9 +211,10 @@ const CSS_RULES = `    <style id="him-services-style">
         .him-card-desc,
         .him-card-desc p,
         .him-card-desc.text-paragraph-medium,
-        .him-card-desc.text-paragraph-medium p {
-            font-size: 1.15rem !important;
-            line-height: 1.68 !important;
+        .him-card-desc.text-paragraph-medium p,
+        .him-card-desc * {
+            font-size: 1.22rem !important;
+            line-height: 1.72 !important;
             color: #374151 !important;
             font-weight: 450 !important;
             flex: 1 !important;
@@ -226,7 +226,7 @@ const CSS_RULES = `    <style id="him-services-style">
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
-            padding-top: 10px !important;
+            padding-top: 8px !important;
             margin-top: auto !important;
         }
 
@@ -234,19 +234,19 @@ const CSS_RULES = `    <style id="him-services-style">
         .him-card-dots {
             display: flex !important;
             align-items: center !important;
-            gap: 7px !important;
+            gap: 6px !important;
         }
 
         .him-card-dot {
-            width: 9px !important;
-            height: 9px !important;
+            width: 8px !important;
+            height: 8px !important;
             border-radius: 999px !important;
             background: #d4d4d8 !important;
             transition: all 0.3s ease !important;
         }
 
         .him-card-dot.active {
-            width: 26px !important;
+            width: 24px !important;
             background: #e05c00 !important;
             box-shadow: 0 0 10px rgba(224, 92, 0, 0.4) !important;
         }
@@ -256,14 +256,14 @@ const CSS_RULES = `    <style id="him-services-style">
             display: inline-flex !important;
             align-items: center !important;
             gap: 8px !important;
-            padding: 10px 22px !important;
+            padding: 8px 16px !important;
             border-radius: 999px !important;
             border: none !important;
             background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
             color: #fff !important;
             cursor: pointer !important;
             box-shadow: 0 4px 16px rgba(224, 92, 0, 0.38) !important;
-            font-size: 13.5px !important;
+            font-size: 12px !important;
             font-weight: 700 !important;
             letter-spacing: 0.02em !important;
             transition: all 0.2s ease !important;
@@ -272,22 +272,6 @@ const CSS_RULES = `    <style id="him-services-style">
         .him-detail-btn:hover {
             transform: translateY(-2px) scale(1.02) !important;
             box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
-        }
-
-        @media (max-width: 640px) {
-            .him-services-deck-wrap {
-                max-width: 100% !important;
-            }
-            .him-card-title,
-            .him-card-title.text-heading-4 {
-                font-size: 1.5rem !important;
-            }
-            .him-card-desc,
-            .him-card-desc p,
-            .him-card-desc.text-paragraph-medium,
-            .him-card-desc.text-paragraph-medium p {
-                font-size: 1.02rem !important;
-            }
         }
     </style>\n`;
 
