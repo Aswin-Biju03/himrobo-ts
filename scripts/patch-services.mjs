@@ -273,6 +273,106 @@ const CSS_RULES = `
   box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
 }
 
+/* --- HIM Robotics: Center Header Navbar --- */
+header.z-header {
+  align-items: center !important;
+}
+
+.him-navbar {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 5px 8px !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  pointer-events: auto !important;
+  z-index: 50 !important;
+  margin: 0 auto !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.him-navbar:hover {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(224, 92, 0, 0.25) !important;
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.12), 0 0 15px rgba(224, 92, 0, 0.08) !important;
+}
+
+.him-nav-list {
+  display: flex !important;
+  align-items: center !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 4px !important;
+}
+
+.him-nav-list li {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.him-nav-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 18px !important;
+  border-radius: 9999px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  color: #4b5563 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+}
+
+.him-nav-link:hover {
+  color: #e05c00 !important;
+  background: rgba(224, 92, 0, 0.08) !important;
+}
+
+.him-nav-link.active {
+  color: #ffffff !important;
+  background: #061a1e !important;
+  box-shadow: 0 2px 10px rgba(6, 26, 30, 0.28) !important;
+}
+
+.him-nav-link.active:hover {
+  color: #ffffff !important;
+  background: #e05c00 !important;
+  box-shadow: 0 3px 12px rgba(224, 92, 0, 0.35) !important;
+}
+
+section#about,
+section#services,
+section#case-studies,
+section#careers {
+  scroll-margin-top: 96px !important;
+}
+
+@media (max-width: 860px) {
+  .him-nav-link {
+    padding: 6px 12px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .him-navbar {
+    display: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   .him-services-deck-wrap {
     max-width: 100% !important;
@@ -459,6 +559,12 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
       if (startIdx !== -1 && endIdx !== -1) {
         code = code.substring(0, startIdx) + replacement_ + code.substring(endIdx + endMarker.length);
       }
+
+      // 6. Ensure id="services" on the section element
+      code = code.replace(
+        '(0,a.jsx)("section",{ref:T,className:"bg-grey-100 relative h-[400lvh] border-t"',
+        '(0,a.jsx)("section",{ref:T,id:"services",className:"bg-grey-100 relative h-[400lvh] border-t"'
+      );
 
       fs.writeFileSync(p, code, 'utf8');
       console.log(`[patch-services] Updated JS in ${p}`);

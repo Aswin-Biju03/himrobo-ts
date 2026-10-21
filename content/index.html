@@ -331,6 +331,99 @@
             transform: translateY(-2px) scale(1.02) !important;
             box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
         }
+
+        /* --- HIM Robotics: Center Header Navbar --- */
+        header.z-header {
+            align-items: center !important;
+        }
+
+        .him-navbar {
+            display: inline-flex !important;
+            align-items: center !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(18px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            border-radius: 9999px !important;
+            padding: 5px 8px !important;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+            pointer-events: auto !important;
+            z-index: 50 !important;
+            margin: 0 auto !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        .him-navbar:hover {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-color: rgba(224, 92, 0, 0.25) !important;
+            box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.12), 0 0 15px rgba(224, 92, 0, 0.08) !important;
+        }
+
+        .him-nav-list {
+            display: flex !important;
+            align-items: center !important;
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 4px !important;
+        }
+
+        .him-nav-list li {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .him-nav-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 7px 18px !important;
+            border-radius: 9999px !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.01em !important;
+            color: #4b5563 !important;
+            text-decoration: none !important;
+            cursor: pointer !important;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            position: relative !important;
+            user-select: none !important;
+            white-space: nowrap !important;
+        }
+
+        .him-nav-link:hover {
+            color: #e05c00 !important;
+            background: rgba(224, 92, 0, 0.08) !important;
+        }
+
+        .him-nav-link.active {
+            color: #ffffff !important;
+            background: #061a1e !important;
+            box-shadow: 0 2px 10px rgba(6, 26, 30, 0.28) !important;
+        }
+
+        .him-nav-link.active:hover {
+            color: #ffffff !important;
+            background: #e05c00 !important;
+            box-shadow: 0 3px 12px rgba(224, 92, 0, 0.35) !important;
+        }
+
+        section#about,
+        section#services,
+        section#case-studies,
+        section#careers {
+            scroll-margin-top: 96px !important;
+        }
+
+        @media (max-width: 820px) {
+            .him-navbar {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -351,6 +444,14 @@
                     d="M80 51.2V12.8C80 5.73 74.27 0 67.2 0c-7.069 0-12.8 5.73-12.8 12.8v38.4c0 7.07 5.731 12.8 12.8 12.8C74.27 64 80 58.27 80 51.2Z">
                 </path>
             </svg></a>
+                <nav class="him-navbar pointer-events-auto" aria-label="Main Navigation">
+            <ul class="him-nav-list">
+                <li><a href="#about" class="him-nav-link" data-nav-target="about">About</a></li>
+                <li><a href="#services" class="him-nav-link" data-nav-target="services">Services</a></li>
+                <li><a href="#case-studies" class="him-nav-link" data-nav-target="case-studies">Case Studies</a></li>
+                <li><a href="#careers" class="him-nav-link" data-nav-target="careers">Careers</a></li>
+            </ul>
+        </nav>
         <nav>
             <ul class="tablet:gap-2 flex flex-wrap items-end justify-end gap-1">
                 <li><a href="mailto:sales@himrobo.com" target="_blank" rel="noopener noreferrer"
@@ -648,7 +749,7 @@
                                     style="transform:translateX(-100%)"></span></span></button></li>
                 </ul>
             </section>
-            <section class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
+            <section id="about" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
                 <h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span
                         class="tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5"><span
                             class="flex flex-wrap gap-[inherit]"><span
@@ -681,7 +782,7 @@
                         src="/local-image?url=https%3A%2F%2Fwww.datocms-assets.com%2F221981%2F1787188790-250715-ian-ward-myford2-9898-1.png&amp;w=1600&amp;q=90" />
                 </figure>
             </section>
-            <section class="bg-grey-100 relative h-[400lvh] border-t" style="border-top-color:#d3d0c5">
+            <section id="services" class="bg-grey-100 relative h-[400lvh] border-t" style="border-top-color:#d3d0c5">
                 <div class="grid-pile sticky top-0 h-lvh overflow-clip"><!--$!--><template
                         data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"></template><!--/$-->
                     <div
@@ -909,7 +1010,7 @@
                                     style="transform:translateX(-100%)"></span></span></button></li>
                 </ul>
             </section>
-            <section class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
+            <section id="case-studies" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
                 <h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span
                         class="tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5"><span
                             class="flex flex-wrap gap-[inherit]"><span
@@ -1112,8 +1213,8 @@
     <script>self.__next_f.push([1, "25:I[34535,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"BlockHero\"]\n26:I[28421,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"StructuredTextHeadline\"]\n27:I[23819,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"AssetsCarousel\"]\n28:I[33078,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"Image\"]\n29:I[34449,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"Hand\"]\n2a:I[97302,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"BlockFactory\"]\n2d:I[40937,[\"/assets/static/chunks/3skyng9dmb9ks.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/00vqtpq6zjam1.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2_ffluc9h_gs3.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/1bhdk57axtb8t.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/2tvcy0m4g8gry.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\",\"/assets/static/chunks/06uhb90j44am8.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6\"],\"BlockOutro\"]\n1b:[\"$\",\"$L25\",null,{\"__typename\":\"BlockHeroRecord\"}]\n"])</script>
     <script>self.__next_f.push([1, "1c:[\"$\",\"section\",null,{\"className\":\"layout-grid laptop:gap-y-14 gap-y-8 pt-(--spacer-small) not-has-[+[data-block=structured-text]]:pb-(--spacer-small) first:pt-(--spacer-large)\",\"children\":[[\"$\",\"h1\",null,{\"className\":\"text-heading-1 tablet:col-span-9 tablet:col-start-2 laptop:col-span-9 laptop:col-start-3 laptop:max-w-250 col-span-6 col-start-1 text-balance\",\"children\":[\"$\",\"$L26\",null,{\"data\":{\"parts\":[{\"type\":\"tag\",\"tag\":{\"text\":\"HIM Robotics\",\"color\":\"#e05c00\"}},{\"type\":\"word\",\"value\":\"is\"},{\"type\":\"word\",\"value\":\"providing\"},{\"type\":\"tag\",\"tag\":{\"text\":\"expert\",\"color\":\"#FFFFFF\"}},{\"type\":\"tag\",\"tag\":{\"text\":\"technology\",\"color\":\"#EF6156\"}},{\"type\":\"word\",\"value\":\"solutions\"},{\"type\":\"word\",\"value\":\"to\"},{\"type\":\"word\",\"value\":\"improve\"},{\"type\":\"word\",\"value\":\"engineering\"},{\"type\":\"word\",\"value\":\"productivity.\"}],\"plainText\":\"HIM Robotics is providing expert technology solutions to improve engineering productivity.\"},\"hasHangingTags\":true}]}],[\"$\",\"div\",null,{\"className\":\"text-paragraph-large tablet:col-span-7 tablet:col-start-2 laptop:col-span-5 laptop:col-start-3 laptop:max-w-150 col-span-6 col-start-1\",\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[[\"$\",\"p\",\"t-0\",{\"children\":[[\"$\",\"strong\",\"t-0\",{\"className\":\"font-bold\",\"children\":[\"$\",\"$1\",\"t-0\",{\"children\":[\"HIM Robotics\"]}]}],[\"$\",\"$1\",\"t-1\",{\"children\":[\" is founded and managed by young, dynamic and seasoned professionals with creative minds, passion for excellence and a strong vision for success. The promoters are Masters in Engineering and Management from premier schools.\"]}]]}],[\"$\",\"p\",\"t-1\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"\"]}]]}],[\"$\",\"p\",\"t-2\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"Having decades of industry experience, spanning across various industries in Europe, US and Asia-Pacific, we provide expert solutions tailored to meet customer requirements.\"]}]]}]]}]]}]]}]\n"])</script>
     <script>self.__next_f.push([1, "1d:[\"$\",\"$L27\",null,{\"__typename\":\"AssetsCarouselRecord\",\"assets\":[{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1786993338-20230817_ian-ward_enduro_rotor_line_7656-4.png\",\"width\":3200,\"height\":1600,\"alt\":\"Image showing manufacturing details\",\"focalPoint\":null},\"a11yShow\":\"Show slide 1\"},{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1787265940-20240531_ian-ward_normal-production_sms3083-3.png\",\"width\":3200,\"height\":1600,\"alt\":\"Factory detail\",\"focalPoint\":null},\"a11yShow\":\"Show slide 2\"},{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1786993338-20240531_ian-ward_normal-production_sms3105-4.png\",\"width\":3200,\"height\":1600,\"alt\":\"Image showing manufacturing details\",\"focalPoint\":null},\"a11yShow\":\"Show slide 3\"},{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1786993338-20230823_ian-ward_inverter_line_8684-1.png\",\"width\":3200,\"height\":1600,\"alt\":\"Image showing manufacturing details\",\"focalPoint\":null},\"a11yShow\":\"Show slide 4\"}],\"includeCircles\":true}]\n20:[\"$\",\"$L27\",null,{\"__typename\":\"AssetsCarouselRecord\",\"assets\":[{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1786993548-20240201_ian-ward_normal-production_7163-3.png\",\"width\":3200,\"height\":1600,\"alt\":\"Rack with parts\",\"focalPoint\":null},\"a11yShow\":\"Show slide 1\"},{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1786993548-20230818_ian-ward_enduro_0335-2-1.png\",\"width\":3200,\"height\":1600,\"alt\":\"Factory overview\",\"focalPoint\":null},\"a11yShow\":\"Show slide 2\"},{\"asset\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1786993548-250530-ian-ward-trades-tour-6724-1.png\",\"width\":3200,\"height\":1600,\"alt\":\"Rack with parts\",\"focalPoint\":null},\"a11yShow\":\"Show slide 3\"}],\"includeCircles\":false}]\n"])</script>
-    <script>self.__next_f.push([1, "1e:[\"$\",\"section\",null,{\"className\":\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175\",\"children\":[\"$\",\"span\",null,{\"className\":\"tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-white\",\"style\":{\"backgroundColor\":\"#061A1E\",\"--index\":\"$undefined\"},\"children\":\"Built on\"}]]}]]}],[\"$\",\"span\",\"1\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] aspect-square\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#FFBD00\",\"--index\":\"$undefined\"},\"children\":null}]]}],[\"$\",\"span\",\"1\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#EF6156\",\"--index\":\"$undefined\"},\"children\":\"industry experience\"}]]}]]}]]}]}],[\"$\",\"div\",null,{\"className\":\"text-paragraph-large tablet:col-span-8 tablet:mt-16 laptop:col-span-5 laptop:row-start-2 laptop:self-start laptop:max-w-150 col-span-6 col-start-1 mt-12\",\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[[\"$\",\"p\",\"t-0\",{\"children\":[[\"$\",\"strong\",\"t-0\",{\"className\":\"font-bold\",\"children\":[\"$\",\"$1\",\"t-0\",{\"children\":[\"HIM Robotics\"]}]}],[\"$\",\"$1\",\"t-1\",{\"children\":[\" provides expert technology solutions aiming to improve engineering productivity and reduce product cost.\"]}]]}],[\"$\",\"p\",\"t-1\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"\"]}]]}],[\"$\",\"p\",\"t-2\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"Using data transformation, statistical analysis, and machine learning, we find patterns, make predictions, and turn process data into actionable insight.\"]}]]}]]}]]}],[\"$\",\"$L28\",null,{\"ref\":\"$undefined\",\"image\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1787188790-250715-ian-ward-myford2-9898-1.png\",\"width\":755,\"height\":503,\"alt\":\"\",\"focalPoint\":null},\"sizes\":{\"base\":\"88.06vw\",\"tablet\":\"76.46vw\",\"laptop\":\"47.25vw\",\"desktop\":\"47.71vw\"},\"imageProps\":\"$undefined\",\"includeAspectRatio\":true,\"className\":\"tablet:col-span-10 tablet:col-start-3 tablet:mt-30 laptop:col-span-6 laptop:col-start-7 laptop:row-span-full laptop:mt-0 laptop:self-start rounded-medium col-span-6 col-start-1 mt-20 overflow-clip\"}],false]}]\n"])</script>
-    <script>self.__next_f.push([1, "21:[\"$\",\"section\",null,{\"className\":\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175\",\"children\":[\"$\",\"span\",null,{\"className\":\"tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] aspect-square\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#e05c00\",\"--index\":\"$undefined\"},\"children\":null}]]}],[\"$\",\"span\",\"1\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-white\",\"style\":{\"backgroundColor\":\"#061A1E\",\"--index\":\"$undefined\"},\"children\":\"Case Studies\"}]]}]]}],[\"$\",\"span\",\"1\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#FFFFFF\",\"--index\":\"$undefined\"},\"children\":\"proven in production\"}]]}]]}]]}]}],[\"$\",\"div\",null,{\"className\":\"text-paragraph-large tablet:col-span-8 tablet:mt-16 laptop:col-span-5 laptop:row-start-2 laptop:self-start laptop:max-w-150 col-span-6 col-start-1 mt-12 flex flex-col gap-5\",\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[[\"$\",\"p\",\"t-0\",{\"children\":[[\"$\",\"strong\",\"t-0\",{\"className\":\"font-bold\",\"children\":[\"$\",\"$1\",\"t-0\",{\"children\":[\"“Please contact us for detailed case studies”\"]}]}],[\"$\",\"$1\",\"t-1\",{\"children\":[\" — HIM Robotics deploys proven automation solutions across automotive, industrial machinery, and advanced electronics.\"]}]]}],[\"$\",\"p\",\"t-1\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"To protect client proprietary processes, full implementation dossiers, ROI benchmarks, and technical specifications are available on request.\"]}]]}],[\"$\",\"p\",\"t-2\",{\"className\":\"pt-2\",\"children\":[[\"$\",\"a\",\"t-0\",{\"href\":\"mailto:sales@himrobo.com\",\"className\":\"text-accent-primary font-bold hover:underline\",\"children\":\"Request case studies →\"}]]}]]}]]}],null,[\"$\",\"div\",null,{\"className\":\"bg-grey-100 rounded-medium tablet:col-span-10 tablet:col-start-3 tablet:mt-30 laptop:col-span-6 laptop:col-start-7 laptop:row-span-full laptop:mt-0 laptop:self-start z-above-content relative col-span-5 col-start-2 mt-20 aspect-19/20 border border-black\",\"children\":[\"$\",\"$L29\",null,{}]}]]}]\n"])</script>
+    <script>self.__next_f.push([1, "1e:[\"$\",\"section\",null,{\"id\":\"about\",\"className\":\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175\",\"children\":[\"$\",\"span\",null,{\"className\":\"tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-white\",\"style\":{\"backgroundColor\":\"#061A1E\",\"--index\":\"$undefined\"},\"children\":\"Built on\"}]]}]]}],[\"$\",\"span\",\"1\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] aspect-square\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#FFBD00\",\"--index\":\"$undefined\"},\"children\":null}]]}],[\"$\",\"span\",\"1\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#EF6156\",\"--index\":\"$undefined\"},\"children\":\"industry experience\"}]]}]]}]]}]}],[\"$\",\"div\",null,{\"className\":\"text-paragraph-large tablet:col-span-8 tablet:mt-16 laptop:col-span-5 laptop:row-start-2 laptop:self-start laptop:max-w-150 col-span-6 col-start-1 mt-12\",\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[[\"$\",\"p\",\"t-0\",{\"children\":[[\"$\",\"strong\",\"t-0\",{\"className\":\"font-bold\",\"children\":[\"$\",\"$1\",\"t-0\",{\"children\":[\"HIM Robotics\"]}]}],[\"$\",\"$1\",\"t-1\",{\"children\":[\" provides expert technology solutions aiming to improve engineering productivity and reduce product cost.\"]}]]}],[\"$\",\"p\",\"t-1\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"\"]}]]}],[\"$\",\"p\",\"t-2\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"Using data transformation, statistical analysis, and machine learning, we find patterns, make predictions, and turn process data into actionable insight.\"]}]]}]]}]]}],[\"$\",\"$L28\",null,{\"ref\":\"$undefined\",\"image\":{\"type\":\"image\",\"url\":\"https://www.datocms-assets.com/221981/1787188790-250715-ian-ward-myford2-9898-1.png\",\"width\":755,\"height\":503,\"alt\":\"\",\"focalPoint\":null},\"sizes\":{\"base\":\"88.06vw\",\"tablet\":\"76.46vw\",\"laptop\":\"47.25vw\",\"desktop\":\"47.71vw\"},\"imageProps\":\"$undefined\",\"includeAspectRatio\":true,\"className\":\"tablet:col-span-10 tablet:col-start-3 tablet:mt-30 laptop:col-span-6 laptop:col-start-7 laptop:row-span-full laptop:mt-0 laptop:self-start rounded-medium col-span-6 col-start-1 mt-20 overflow-clip\"}],false]}]\n"])</script>
+    <script>self.__next_f.push([1, "21:[\"$\",\"section\",null,{\"id\":\"case-studies\",\"className\":\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175\",\"children\":[\"$\",\"span\",null,{\"className\":\"tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] aspect-square\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#e05c00\",\"--index\":\"$undefined\"},\"children\":null}]]}],[\"$\",\"span\",\"1\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-white\",\"style\":{\"backgroundColor\":\"#061A1E\",\"--index\":\"$undefined\"},\"children\":\"Case Studies\"}]]}]]}],[\"$\",\"span\",\"1\",{\"className\":\"flex flex-wrap gap-[inherit]\",\"children\":[[\"$\",\"span\",\"0\",{\"className\":\"grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2\",\"children\":[false,[\"$\",\"span\",null,{\"className\":\"tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-black\",\"style\":{\"backgroundColor\":\"#FFFFFF\",\"--index\":\"$undefined\"},\"children\":\"proven in production\"}]]}]]}]]}]}],[\"$\",\"div\",null,{\"className\":\"text-paragraph-large tablet:col-span-8 tablet:mt-16 laptop:col-span-5 laptop:row-start-2 laptop:self-start laptop:max-w-150 col-span-6 col-start-1 mt-12 flex flex-col gap-5\",\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[[\"$\",\"p\",\"t-0\",{\"children\":[[\"$\",\"strong\",\"t-0\",{\"className\":\"font-bold\",\"children\":[\"$\",\"$1\",\"t-0\",{\"children\":[\"“Please contact us for detailed case studies”\"]}]}],[\"$\",\"$1\",\"t-1\",{\"children\":[\" — HIM Robotics deploys proven automation solutions across automotive, industrial machinery, and advanced electronics.\"]}]]}],[\"$\",\"p\",\"t-1\",{\"children\":[[\"$\",\"$1\",\"t-0\",{\"children\":[\"To protect client proprietary processes, full implementation dossiers, ROI benchmarks, and technical specifications are available on request.\"]}]]}],[\"$\",\"p\",\"t-2\",{\"className\":\"pt-2\",\"children\":[[\"$\",\"a\",\"t-0\",{\"href\":\"mailto:sales@himrobo.com\",\"className\":\"text-accent-primary font-bold hover:underline\",\"children\":\"Request case studies →\"}]]}]]}]]}],null,[\"$\",\"div\",null,{\"className\":\"bg-grey-100 rounded-medium tablet:col-span-10 tablet:col-start-3 tablet:mt-30 laptop:col-span-6 laptop:col-start-7 laptop:row-span-full laptop:mt-0 laptop:self-start z-above-content relative col-span-5 col-start-2 mt-20 aspect-19/20 border border-black\",\"children\":[\"$\",\"$L29\",null,{}]}]]}]\n"])</script>
     <script>self.__next_f.push([1, "1f:[\"$\",\"$L2a\",null,{\"__typename\":\"BlockFactoryRecord\",\"tags\":[{\"text\":\"Services we\",\"color\":\"#e05c00\"},{\"text\":null,\"color\":\"#FFFFFF\"},{\"text\":\"provide\",\"color\":\"#FFFFFF\"}],\"areas\":[{\"title\":\"Knowledge based consulting\",\"text\":{\"schema\":\"dast\",\"document\":{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"span\",\"value\":\"Design and manufacturing intelligence: product improvements that reduce part count and cost, engineering problem solving through analysis, optimum part handling solutions, and automation with PLCs, sensors and actuators.\"}]}]}},\"a11yShow\":\"Show Knowledge based consulting\"},{\"title\":\"Technology Solutions\",\"text\":{\"schema\":\"dast\",\"document\":{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"span\",\"value\":\"Robotics and Internet of Things: industrial, commercial and defence / nuclear applications, sensor selection with circuitry for data capture, and data analytics from transformation to machine-learning insight.\"}]}]}},\"a11yShow\":\"Show Technology Solutions\"},{\"title\":\"Recommender Systems\",\"text\":{\"schema\":\"dast\",\"document\":{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"span\",\"value\":\"Manufacturing and assembly risk prediction, engineering de-skilling to reduce human error, and anomaly detection with actionable early warning of failures.\"}]}]}},\"a11yShow\":\"Show Recommender Systems\"},{\"title\":\"Labs / Research\",\"text\":{\"schema\":\"dast\",\"document\":{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"span\",\"value\":\"Gesture recognition for intuitive interfaces, visual inspection with camera, laser and IR sensors, and custom AI that combines sensors and data into adaptive systems.\"}]}]}},\"a11yShow\":\"Show Labs / Research\"}]}]\n"])</script>
     <script>self.__next_f.push([1, "22:[\"$\",\"section\",null,{\"id\":\"careers\",\"className\":\"layout-grid tablet:gap-y-20 laptop:gap-y-28 gap-y-12 py-(--spacer-medium)\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-heading-1 laptop:max-w-210 tablet:max-w-130 col-span-full max-w-100 place-self-center text-center text-balance\",\"children\":[\"$\",\"$L26\",null,{\"data\":{\"parts\":[{\"type\":\"tag\",\"tag\":{\"text\":\"Careers\",\"color\":\"#e05c00\"}},{\"type\":\"word\",\"value\":\"at\"},{\"type\":\"tag\",\"tag\":{\"text\":\"HIM Robotics\",\"color\":\"#061A1E\"}}],\"plainText\":\"Careers at HIM Robotics\"}}]}],[\"$\",\"div\",null,{\"className\":\"tablet:col-span-12 desktop:col-span-10 desktop:col-start-2 tablet:flex-row tablet:gap-14 laptop:gap-20 tablet:p-columns-1/1 rounded-medium desktop:rounded-large col-span-6 col-start-1 flex flex-col gap-10 border border-black bg-white px-8 py-12\",\"children\":[[\"$\",\"div\",null,{\"className\":\"tablet:w-1/2 flex flex-col justify-between gap-8\",\"children\":[[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"20px\"},\"children\":[[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"alignItems\":\"center\",\"gap\":\"8px\"},\"children\":[[\"$\",\"span\",null,{\"style\":{\"width\":\"8px\",\"height\":\"8px\",\"borderRadius\":\"50%\",\"background\":\"#e05c00\"}}],[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"12px\",\"fontWeight\":\"700\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.06em\",\"color\":\"#475569\"},\"children\":\"Talent & Culture\"}]]}],[\"$\",\"h3\",null,{\"className\":\"text-heading-3\",\"style\":{\"margin\":0,\"lineHeight\":1.25},\"children\":\"Building the future of intelligent robotics.\"}],[\"$\",\"p\",null,{\"style\":{\"fontSize\":\"16px\",\"color\":\"#475569\",\"lineHeight\":1.6,\"margin\":0},\"children\":[\"At HIM Robotics, we believe the most impactful engineering happens where intelligent software meets physical hardware.\",[\"$\",\"br\",null,{}],[\"$\",\"br\",null,{}],\"We offer the agility and direct ownership of a high-tech startup, combined with decades of Tier-1 deployment experience across Europe, the US, and Asia-Pacific.\"]}]]}],[\"$\",\"div\",null,{\"style\":{\"display\":\"grid\",\"gridTemplateColumns\":\"repeat(2, 1fr)\",\"gap\":\"16px\",\"paddingTop\":\"24px\",\"borderTop\":\"1px solid #e2e8f0\"},\"children\":[[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"4px\"},\"children\":[[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"color\":\"#e05c00\",\"lineHeight\":1},\"children\":\"100%\"}],[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"12px\",\"fontWeight\":\"600\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.04em\",\"color\":\"#64748b\"},\"children\":\"Hardware + AI Ownership\"}]]}],[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"4px\"},\"children\":[[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"color\":\"#061A1E\",\"lineHeight\":1},\"children\":\"Global\"}],[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"12px\",\"fontWeight\":\"600\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.04em\",\"color\":\"#64748b\"},\"children\":\"EU, US & APAC Footprint\"}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"tablet:w-1/2 flex flex-col justify-between gap-6\",\"children\":[[\"$\",\"div\",null,{\"style\":{\"background\":\"#f8fafc\",\"border\":\"1px solid #e2e8f0\",\"borderRadius\":\"20px\",\"padding\":\"28px\",\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"20px\"},\"children\":[[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"alignItems\":\"center\",\"justifyContent\":\"space-between\"},\"children\":[[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"alignItems\":\"center\",\"gap\":\"8px\"},\"children\":[[\"$\",\"span\",null,{\"style\":{\"width\":\"8px\",\"height\":\"8px\",\"borderRadius\":\"50%\",\"background\":\"#94a3b8\"}}],[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"12px\",\"fontWeight\":\"700\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.06em\",\"color\":\"#475569\"},\"children\":\"Hiring Status\"}]]}],[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"12px\",\"fontWeight\":\"600\",\"background\":\"#ffffff\",\"border\":\"1px solid #cbd5e1\",\"borderRadius\":\"9999px\",\"padding\":\"4px 12px\",\"color\":\"#475569\"},\"children\":\"Fully Staffed\"}]]}],[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"8px\"},\"children\":[[\"$\",\"h4\",null,{\"style\":{\"fontSize\":\"18px\",\"fontWeight\":\"700\",\"color\":\"#0f172a\",\"margin\":0,\"lineHeight\":1.3},\"children\":\"No active opportunities for now\"}],[\"$\",\"p\",null,{\"style\":{\"fontSize\":\"14px\",\"color\":\"#64748b\",\"margin\":0,\"lineHeight\":1.6},\"children\":\"All engineering and deployment positions are currently filled. We are not actively hiring at this moment, but our talent pool is always open for standout contributors.\"}]]}],[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"12px\",\"paddingTop\":\"16px\",\"borderTop\":\"1px solid #e2e8f0\"},\"children\":[[\"$\",\"span\",null,{\"style\":{\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.05em\",\"color\":\"#64748b\"},\"children\":\"Disciplines we hire for in the future:\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexWrap\":\"wrap\",\"gap\":\"8px\"},\"children\":[[\"$\",\"span\",\"0\",{\"style\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"background\":\"#ffffff\",\"border\":\"1px solid #e2e8f0\",\"borderRadius\":\"9999px\",\"padding\":\"6px 14px\",\"color\":\"#334155\"},\"children\":\"Robotics Software\"}],[\"$\",\"span\",\"1\",{\"style\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"background\":\"#ffffff\",\"border\":\"1px solid #e2e8f0\",\"borderRadius\":\"9999px\",\"padding\":\"6px 14px\",\"color\":\"#334155\"},\"children\":\"ML & Computer Vision\"}],[\"$\",\"span\",\"2\",{\"style\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"background\":\"#ffffff\",\"border\":\"1px solid #e2e8f0\",\"borderRadius\":\"9999px\",\"padding\":\"6px 14px\",\"color\":\"#334155\"},\"children\":\"Hardware & Mechatronics\"}],[\"$\",\"span\",\"3\",{\"style\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"background\":\"#ffffff\",\"border\":\"1px solid #e2e8f0\",\"borderRadius\":\"9999px\",\"padding\":\"6px 14px\",\"color\":\"#334155\"},\"children\":\"Embedded Systems\"}],[\"$\",\"span\",\"4\",{\"style\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"background\":\"#ffffff\",\"border\":\"1px solid #e2e8f0\",\"borderRadius\":\"9999px\",\"padding\":\"6px 14px\",\"color\":\"#334155\"},\"children\":\"PLC & Automation\"}]]}]]}]]}],[\"$\",\"div\",null,{\"style\":{\"display\":\"flex\",\"flexDirection\":\"column\",\"gap\":\"14px\"},\"children\":[[\"$\",\"p\",null,{\"style\":{\"fontSize\":\"14px\",\"color\":\"#64748b\",\"margin\":0,\"lineHeight\":1.5},\"children\":\"Want to be on our radar for future expansion? Join our talent network.\"}],[\"$\",\"a\",null,{\"ref\":\"$undefined\",\"href\":\"mailto:sales@himrobo.com?subject=Talent%20Pool%20Application%20-%20HIM%20Robotics\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"aria-disabled\":\"$undefined\",\"className\":\"group grid-pile text-button bg-accent-primary h-11 w-fit cursor-pointer items-center overflow-clip rounded-full text-white font-medium [--outline-offset:var(--outline-offset-inset)]\",\"children\":[[[\"$\",\"span\",\"0\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-tertiary delay-0\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",\"1\",{\"className\":\"pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-secondary delay-50\",\"aria-hidden\":\"true\"}],\"$L2b\"],\"$L2c\"]}]]}]]}]]}]]}]\n"])</script>
     <script>self.__next_f.push([1, "23:[\"$\",\"$L2d\",null,{\"__typename\":\"BlockOutroRecord\",\"lines\":[\"Get to\",\"know\",\"HIM\"],\"pingPong\":{\"play\":\"Play\",\"win\":\"You win!\",\"lose\":\"Try again!\",\"a11yGame\":\"Ping Pong\",\"a11yClose\":\"Close game\"}}]\n"])</script>
@@ -1127,6 +1228,178 @@
 <script id="him-services-scroll-sync">
 (function() {
   function init() {
+    // ----------------------------------------------------
+    // 1. HIM Center Navbar Setup & Hydration Guardian
+    // ----------------------------------------------------
+    var navbarHtml = '<ul class="him-nav-list">' +
+      '<li><a href="#about" class="him-nav-link" data-nav-target="about">About</a></li>' +
+      '<li><a href="#services" class="him-nav-link" data-nav-target="services">Services</a></li>' +
+      '<li><a href="#case-studies" class="him-nav-link" data-nav-target="case-studies">Case Studies</a></li>' +
+      '<li><a href="#careers" class="him-nav-link" data-nav-target="careers">Careers</a></li>' +
+      '</ul>';
+
+    function ensureNavbar() {
+      var header = document.querySelector('header.z-header') || document.querySelector('header');
+      if (!header) return;
+      var existing = header.querySelector('.him-navbar');
+      if (!existing) {
+        var nav = document.createElement('nav');
+        nav.className = 'him-navbar pointer-events-auto';
+        nav.setAttribute('aria-label', 'Main Navigation');
+        nav.innerHTML = navbarHtml;
+        var allNavs = header.querySelectorAll('nav');
+        var actionNav = null;
+        for (var i = 0; i < allNavs.length; i++) {
+          if (!allNavs[i].classList.contains('him-navbar')) {
+            actionNav = allNavs[i];
+            break;
+          }
+        }
+        if (actionNav) {
+          header.insertBefore(nav, actionNav);
+        } else {
+          header.appendChild(nav);
+        }
+      }
+    }
+
+    function ensureSectionIds() {
+      if (!document.getElementById('about')) {
+        var h2List = document.querySelectorAll('h2');
+        for (var i = 0; i < h2List.length; i++) {
+          if (h2List[i].textContent.includes('Built on')) {
+            var s = h2List[i].closest('section');
+            if (s) s.id = 'about';
+            break;
+          }
+        }
+      }
+      if (!document.getElementById('services')) {
+        var secS = document.querySelector('section.h-\[400lvh\]') || document.querySelector('section[class*="400lvh"]');
+        if (secS) secS.id = 'services';
+      }
+      if (!document.getElementById('case-studies')) {
+        var h2List = document.querySelectorAll('h2');
+        for (var i = 0; i < h2List.length; i++) {
+          if (h2List[i].textContent.includes('Case Studies')) {
+            var s = h2List[i].closest('section');
+            if (s) s.id = 'case-studies';
+            break;
+          }
+        }
+      }
+    }
+
+    ensureNavbar();
+    ensureSectionIds();
+
+    var attempts = 0;
+    var timer = setInterval(function() {
+      ensureNavbar();
+      ensureSectionIds();
+      attempts++;
+      if (attempts > 30) clearInterval(timer);
+    }, 100);
+
+    if (window.MutationObserver && document.body) {
+      var bodyObs = new MutationObserver(function() {
+        ensureNavbar();
+        ensureSectionIds();
+      });
+      bodyObs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function scrollToSection(targetEl, targetId) {
+      if (!targetEl) return;
+      var lenisInstance = window.__lenis || window.lenis;
+      if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
+        lenisInstance.scrollTo(targetEl, { offset: -90 });
+      } else {
+        var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', '#' + targetId);
+      }
+    }
+
+    // Smooth scroll click handler for navbar anchor links
+    document.addEventListener('click', function(e) {
+      var link = e.target.closest('.him-nav-link');
+      if (link && link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
+        e.preventDefault();
+        var targetId = link.getAttribute('href').slice(1);
+        ensureSectionIds();
+        var targetEl = document.getElementById(targetId);
+
+        // Fallback target resolution
+        if (!targetEl) {
+          if (targetId === 'about') {
+            var h2 = Array.from(document.querySelectorAll('h2')).find(function(el) { return el.textContent.includes('Built on'); });
+            if (h2) targetEl = h2.closest('section');
+          } else if (targetId === 'services') {
+            targetEl = document.querySelector('section.h-\[400lvh\]') || document.querySelector('section[class*="400lvh"]');
+          } else if (targetId === 'case-studies') {
+            var h2 = Array.from(document.querySelectorAll('h2')).find(function(el) { return el.textContent.includes('Case Studies'); });
+            if (h2) targetEl = h2.closest('section');
+          } else if (targetId === 'careers') {
+            targetEl = document.getElementById('careers');
+          }
+          if (targetEl) targetEl.id = targetId;
+        }
+
+        scrollToSection(targetEl, targetId);
+      }
+    });
+
+    // Scroll-Spy for Navbar Active Section Indicator
+    var navSections = [
+      { id: 'about', el: null },
+      { id: 'services', el: null },
+      { id: 'case-studies', el: null },
+      { id: 'careers', el: null }
+    ];
+
+    function updateNavScrollSpy() {
+      navSections.forEach(function(s) {
+        if (!s.el) s.el = document.getElementById(s.id);
+      });
+
+      var scrollY = window.scrollY || window.pageYOffset;
+      var probeY = scrollY + window.innerHeight * 0.35;
+      var activeId = '';
+
+      for (var i = 0; i < navSections.length; i++) {
+        var sec = navSections[i];
+        if (sec.el) {
+          var top = sec.el.offsetTop;
+          var height = sec.el.offsetHeight;
+          if (probeY >= top && probeY < top + height) {
+            activeId = sec.id;
+          }
+        }
+      }
+
+      if ((window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 60)) {
+        activeId = 'careers';
+      }
+
+      var links = document.querySelectorAll('.him-nav-link');
+      links.forEach(function(lnk) {
+        if (lnk.getAttribute('data-nav-target') === activeId) {
+          lnk.classList.add('active');
+        } else {
+          lnk.classList.remove('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateNavScrollSpy, { passive: true });
+    updateNavScrollSpy();
+
+    // ----------------------------------------------------
+    // 2. Services Cards Scroll & Deck Sync
+    // ----------------------------------------------------
     var sec = document.querySelector('section.h-\\[400lvh\\]') || document.querySelector('section.h-\[400lvh\]');
     var deck = document.querySelector('.him-services-deck-wrap');
     if (!sec || !deck) return;

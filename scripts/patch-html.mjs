@@ -273,6 +273,99 @@ const CSS_RULES = `    <style id="him-services-style">
             transform: translateY(-2px) scale(1.02) !important;
             box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
         }
+
+        /* --- HIM Robotics: Center Header Navbar --- */
+        header.z-header {
+            align-items: center !important;
+        }
+
+        .him-navbar {
+            display: inline-flex !important;
+            align-items: center !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(18px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            border-radius: 9999px !important;
+            padding: 5px 8px !important;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+            pointer-events: auto !important;
+            z-index: 50 !important;
+            margin: 0 auto !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        .him-navbar:hover {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-color: rgba(224, 92, 0, 0.25) !important;
+            box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.12), 0 0 15px rgba(224, 92, 0, 0.08) !important;
+        }
+
+        .him-nav-list {
+            display: flex !important;
+            align-items: center !important;
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 4px !important;
+        }
+
+        .him-nav-list li {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .him-nav-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 7px 18px !important;
+            border-radius: 9999px !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.01em !important;
+            color: #4b5563 !important;
+            text-decoration: none !important;
+            cursor: pointer !important;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            position: relative !important;
+            user-select: none !important;
+            white-space: nowrap !important;
+        }
+
+        .him-nav-link:hover {
+            color: #e05c00 !important;
+            background: rgba(224, 92, 0, 0.08) !important;
+        }
+
+        .him-nav-link.active {
+            color: #ffffff !important;
+            background: #061a1e !important;
+            box-shadow: 0 2px 10px rgba(6, 26, 30, 0.28) !important;
+        }
+
+        .him-nav-link.active:hover {
+            color: #ffffff !important;
+            background: #e05c00 !important;
+            box-shadow: 0 3px 12px rgba(224, 92, 0, 0.35) !important;
+        }
+
+        section#about,
+        section#services,
+        section#case-studies,
+        section#careers {
+            scroll-margin-top: 96px !important;
+        }
+
+        @media (max-width: 820px) {
+            .him-navbar {
+                display: none !important;
+            }
+        }
     </style>\n`;
 
 // 1. Update styleBlock in head
@@ -448,10 +541,248 @@ if (oldCardRegex.test(html)) {
 // Also remove old CarouselDots <ul> if still directly after
 html = html.replace(/<ul class="flex gap-0\.75">[\s\S]*?<\/ul>\s*(?:<button data-him-detail="true"[\s\S]*?<\/button>\s*<\/div>)?/, '');
 
-// 3. Interactive scroll & tab script
+// 3. Ensure Section IDs for navigation anchor links
+if (!html.includes('id="about"')) {
+  html = html.replace(
+    /<section class="layout-grid laptop:grid-rows-\[auto_1fr\] py-\(--spacer-medium\)">\s*<h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span\s*class="tablet:gap-0\.75 laptop:gap-1\.25 flex flex-col gap-0\.5"><span\s*class="flex flex-wrap gap-\[inherit\]"><span\s*class="grid-pile-inline h-\(--tag-height\) overflow-clip rounded-\[calc\(var\(--tag-height\)\/2\)\] whitespace-nowrap \*:rounded-\[inherit\] \[--tag-height:4rem\] tablet:\[--tag-height:6rem\] laptop:\[--tag-height:8rem\] text-heading-2"><span\s*class="tag-module__QuwtYa__layer flex h-full items-center leading-\(--tag-height\) px-\(--tag-padding-inline\) self-stretch text-white"\s*style="background-color:#061A1E">Built on<\/span>/,
+    '<section id="about" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">\n                <h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span\n                        class="tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5"><span\n                            class="flex flex-wrap gap-[inherit]"><span\n                                class="grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2"><span\n                                    class="tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-white"\n                                    style="background-color:#061A1E">Built on</span>'
+  );
+}
+
+if (!html.includes('id="services"')) {
+  html = html.replace(
+    '<section class="bg-grey-100 relative h-[400lvh] border-t" style="border-top-color:#d3d0c5">',
+    '<section id="services" class="bg-grey-100 relative h-[400lvh] border-t" style="border-top-color:#d3d0c5">'
+  );
+}
+
+if (!html.includes('id="case-studies"')) {
+  html = html.replace(
+    /<section class="layout-grid laptop:grid-rows-\[auto_1fr\] py-\(--spacer-medium\)">\s*<h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span\s*class="tablet:gap-0\.75 laptop:gap-1\.25 flex flex-col gap-0\.5"><span\s*class="flex flex-wrap gap-\[inherit\]"><span\s*class="grid-pile-inline h-\(--tag-height\) overflow-clip rounded-\[calc\(var\(--tag-height\)\/2\)\] whitespace-nowrap \*:rounded-\[inherit\] \[--tag-height:4rem\] tablet:\[--tag-height:6rem\] laptop:\[--tag-height:8rem\] aspect-square"><span\s*class="tag-module__QuwtYa__layer flex h-full items-center leading-\(--tag-height\) self-stretch text-black"\s*style="background-color:#e05c00"><\/span><\/span><span\s*class="grid-pile-inline h-\(--tag-height\) overflow-clip rounded-\[calc\(var\(--tag-height\)\/2\)\] whitespace-nowrap \*:rounded-\[inherit\] \[--tag-height:4rem\] tablet:\[--tag-height:6rem\] laptop:\[--tag-height:8rem\] text-heading-2"><span\s*class="tag-module__QuwtYa__layer flex h-full items-center leading-\(--tag-height\) px-\(--tag-padding-inline\) self-stretch text-white"\s*style="background-color:#061A1E">Case Studies<\/span>/,
+    '<section id="case-studies" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">\n                <h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span\n                        class="tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5"><span\n                            class="flex flex-wrap gap-[inherit]"><span\n                                class="grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] aspect-square"><span\n                                    class="tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) self-stretch text-black"\n                                    style="background-color:#e05c00"></span></span><span\n                                class="grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:4rem] tablet:[--tag-height:6rem] laptop:[--tag-height:8rem] text-heading-2"><span\n                                    class="tag-module__QuwtYa__layer flex h-full items-center leading-(--tag-height) px-(--tag-padding-inline) self-stretch text-white"\n                                    style="background-color:#061A1E">Case Studies</span>'
+  );
+}
+
+// 4. Insert Center Navbar HTML between HIM Robotics logo and action buttons nav
+const navbarHTML = `        <nav class="him-navbar pointer-events-auto" aria-label="Main Navigation">
+            <ul class="him-nav-list">
+                <li><a href="#about" class="him-nav-link" data-nav-target="about">About</a></li>
+                <li><a href="#services" class="him-nav-link" data-nav-target="services">Services</a></li>
+                <li><a href="#case-studies" class="him-nav-link" data-nav-target="case-studies">Case Studies</a></li>
+                <li><a href="#careers" class="him-nav-link" data-nav-target="careers">Careers</a></li>
+            </ul>
+        </nav>`;
+
+if (html.includes('class="him-navbar')) {
+  html = html.replace(/<nav class="him-navbar[\s\S]*?<\/nav>/, navbarHTML.trim());
+} else {
+  const headerStart = html.indexOf('<header');
+  if (headerStart !== -1) {
+    const actionNavStart = html.indexOf('<nav>', headerStart);
+    if (actionNavStart !== -1) {
+      html = html.substring(0, actionNavStart) + navbarHTML + '\n        ' + html.substring(actionNavStart);
+    }
+  }
+}
+
+// 5. Update RSC payload for header so React's virtual DOM includes him-navbar!
+const rscTarget = '[\\"$\\",\\"nav\\",null,{\\"children\\":[\\"$\\",\\"ul\\",null,{\\"className\\":\\"tablet:gap-2 flex flex-wrap items-end justify-end gap-1\\"';
+
+const rscNavNode = '[\\"$\\",\\"nav\\",null,{\\"className\\":\\"him-navbar pointer-events-auto\\",\\"aria-label\\":\\"Main Navigation\\",\\"children\\":[\\"$\\",\\"ul\\",null,{\\"className\\":\\"him-nav-list\\",\\"children\\":[[\\"$\\",\\"li\\",\\"nav-0\\",{\\"children\\":[\\"$\\",\\"a\\",null,{\\"href\\":\\"#about\\",\\"className\\":\\"him-nav-link\\",\\"data-nav-target\\":\\"about\\",\\"children\\":\\"About\\"}]}],[\\"$\\",\\"li\\",\\"nav-1\\",{\\"children\\":[\\"$\\",\\"a\\",null,{\\"href\\":\\"#services\\",\\"className\\":\\"him-nav-link\\",\\"data-nav-target\\":\\"services\\",\\"children\\":\\"Services\\"}]}],[\\"$\\",\\"li\\",\\"nav-2\\",{\\"children\\":[\\"$\\",\\"a\\",null,{\\"href\\":\\"#case-studies\\",\\"className\\":\\"him-nav-link\\",\\"data-nav-target\\":\\"case-studies\\",\\"children\\":\\"Case Studies\\"}]}],[\\"$\\",\\"li\\",\\"nav-3\\",{\\"children\\":[\\"$\\",\\"a\\",null,{\\"href\\":\\"#careers\\",\\"className\\":\\"him-nav-link\\",\\"data-nav-target\\":\\"careers\\",\\"children\\":\\"Careers\\"}]}]]}]}],';
+
+if (html.includes(rscTarget) && !html.includes('him-navbar pointer-events-auto')) {
+  html = html.replace(rscTarget, rscNavNode + rscTarget);
+}
+
+// Ensure section IDs in RSC stream for About and Case Studies
+const rscAboutTarget = '"1e:[\\"$\\",\\"section\\",null,{\\"className\\":\\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\\",\\"children\\":';
+const rscAboutReplacement = '"1e:[\\"$\\",\\"section\\",null,{\\"id\\":\\"about\\",\\"className\\":\\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\\",\\"children\\":';
+if (html.includes(rscAboutTarget)) {
+  html = html.replace(rscAboutTarget, rscAboutReplacement);
+}
+
+const rscCaseTarget = '"21:[\\"$\\",\\"section\\",null,{\\"className\\":\\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\\",\\"children\\":';
+const rscCaseReplacement = '"21:[\\"$\\",\\"section\\",null,{\\"id\\":\\"case-studies\\",\\"className\\":\\"layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)\\",\\"children\\":';
+if (html.includes(rscCaseTarget)) {
+  html = html.replace(rscCaseTarget, rscCaseReplacement);
+}
+
+// 6. Interactive scroll, tab & navbar script
 const scrollSyncScript = `<script id="him-services-scroll-sync">
 (function() {
   function init() {
+    // ----------------------------------------------------
+    // 1. HIM Center Navbar Setup & Hydration Guardian
+    // ----------------------------------------------------
+    var navbarHtml = '<ul class="him-nav-list">' +
+      '<li><a href="#about" class="him-nav-link" data-nav-target="about">About</a></li>' +
+      '<li><a href="#services" class="him-nav-link" data-nav-target="services">Services</a></li>' +
+      '<li><a href="#case-studies" class="him-nav-link" data-nav-target="case-studies">Case Studies</a></li>' +
+      '<li><a href="#careers" class="him-nav-link" data-nav-target="careers">Careers</a></li>' +
+      '</ul>';
+
+    function ensureNavbar() {
+      var header = document.querySelector('header.z-header') || document.querySelector('header');
+      if (!header) return;
+      var existing = header.querySelector('.him-navbar');
+      if (!existing) {
+        var nav = document.createElement('nav');
+        nav.className = 'him-navbar pointer-events-auto';
+        nav.setAttribute('aria-label', 'Main Navigation');
+        nav.innerHTML = navbarHtml;
+        var allNavs = header.querySelectorAll('nav');
+        var actionNav = null;
+        for (var i = 0; i < allNavs.length; i++) {
+          if (!allNavs[i].classList.contains('him-navbar')) {
+            actionNav = allNavs[i];
+            break;
+          }
+        }
+        if (actionNav) {
+          header.insertBefore(nav, actionNav);
+        } else {
+          header.appendChild(nav);
+        }
+      }
+    }
+
+    function ensureSectionIds() {
+      if (!document.getElementById('about')) {
+        var h2List = document.querySelectorAll('h2');
+        for (var i = 0; i < h2List.length; i++) {
+          if (h2List[i].textContent.includes('Built on')) {
+            var s = h2List[i].closest('section');
+            if (s) s.id = 'about';
+            break;
+          }
+        }
+      }
+      if (!document.getElementById('services')) {
+        var secS = document.querySelector('section.h-\\[400lvh\\]') || document.querySelector('section[class*="400lvh"]');
+        if (secS) secS.id = 'services';
+      }
+      if (!document.getElementById('case-studies')) {
+        var h2List = document.querySelectorAll('h2');
+        for (var i = 0; i < h2List.length; i++) {
+          if (h2List[i].textContent.includes('Case Studies')) {
+            var s = h2List[i].closest('section');
+            if (s) s.id = 'case-studies';
+            break;
+          }
+        }
+      }
+    }
+
+    ensureNavbar();
+    ensureSectionIds();
+
+    var attempts = 0;
+    var timer = setInterval(function() {
+      ensureNavbar();
+      ensureSectionIds();
+      attempts++;
+      if (attempts > 30) clearInterval(timer);
+    }, 100);
+
+    if (window.MutationObserver && document.body) {
+      var bodyObs = new MutationObserver(function() {
+        ensureNavbar();
+        ensureSectionIds();
+      });
+      bodyObs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function scrollToSection(targetEl, targetId) {
+      if (!targetEl) return;
+      var lenisInstance = window.__lenis || window.lenis;
+      if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
+        lenisInstance.scrollTo(targetEl, { offset: -90 });
+      } else {
+        var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', '#' + targetId);
+      }
+    }
+
+    // Smooth scroll click handler for navbar anchor links
+    document.addEventListener('click', function(e) {
+      var link = e.target.closest('.him-nav-link');
+      if (link && link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
+        e.preventDefault();
+        var targetId = link.getAttribute('href').slice(1);
+        ensureSectionIds();
+        var targetEl = document.getElementById(targetId);
+
+        // Fallback target resolution
+        if (!targetEl) {
+          if (targetId === 'about') {
+            var h2 = Array.from(document.querySelectorAll('h2')).find(function(el) { return el.textContent.includes('Built on'); });
+            if (h2) targetEl = h2.closest('section');
+          } else if (targetId === 'services') {
+            targetEl = document.querySelector('section.h-\\[400lvh\\]') || document.querySelector('section[class*="400lvh"]');
+          } else if (targetId === 'case-studies') {
+            var h2 = Array.from(document.querySelectorAll('h2')).find(function(el) { return el.textContent.includes('Case Studies'); });
+            if (h2) targetEl = h2.closest('section');
+          } else if (targetId === 'careers') {
+            targetEl = document.getElementById('careers');
+          }
+          if (targetEl) targetEl.id = targetId;
+        }
+
+        scrollToSection(targetEl, targetId);
+      }
+    });
+
+    // Scroll-Spy for Navbar Active Section Indicator
+    var navSections = [
+      { id: 'about', el: null },
+      { id: 'services', el: null },
+      { id: 'case-studies', el: null },
+      { id: 'careers', el: null }
+    ];
+
+    function updateNavScrollSpy() {
+      navSections.forEach(function(s) {
+        if (!s.el) s.el = document.getElementById(s.id);
+      });
+
+      var scrollY = window.scrollY || window.pageYOffset;
+      var probeY = scrollY + window.innerHeight * 0.35;
+      var activeId = '';
+
+      for (var i = 0; i < navSections.length; i++) {
+        var sec = navSections[i];
+        if (sec.el) {
+          var top = sec.el.offsetTop;
+          var height = sec.el.offsetHeight;
+          if (probeY >= top && probeY < top + height) {
+            activeId = sec.id;
+          }
+        }
+      }
+
+      if ((window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 60)) {
+        activeId = 'careers';
+      }
+
+      var links = document.querySelectorAll('.him-nav-link');
+      links.forEach(function(lnk) {
+        if (lnk.getAttribute('data-nav-target') === activeId) {
+          lnk.classList.add('active');
+        } else {
+          lnk.classList.remove('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateNavScrollSpy, { passive: true });
+    updateNavScrollSpy();
+
+    // ----------------------------------------------------
+    // 2. Services Cards Scroll & Deck Sync
+    // ----------------------------------------------------
     var sec = document.querySelector('section.h-\\\\[400lvh\\\\]') || document.querySelector('section.h-\\[400lvh\\]');
     var deck = document.querySelector('.him-services-deck-wrap');
     if (!sec || !deck) return;
@@ -533,4 +864,4 @@ if (!html.includes('id="him-services-scroll-sync"')) {
 }
 
 fs.writeFileSync(htmlPath, html, 'utf8');
-console.log('[patch-html] Successfully updated content/index.html with separate cards deck & scroll animation');
+console.log('[patch-html] Successfully updated content/index.html with navbar, separate cards deck & scroll animation');
