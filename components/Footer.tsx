@@ -68,25 +68,6 @@ export default function Footer({ className = '' }: FooterProps) {
           </ul>
 
           <div className="tablet:gap-2 laptop:flex-row laptop:gap-8 flex flex-col gap-3">
-            <nav aria-label="Legal and privacy links">
-              <ul className="tablet:gap-2 laptop:flex-row laptop:gap-8 flex flex-col gap-3">
-                <li>
-                  <a className="hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none" href="/privacy">
-                    Privacy
-                  </a>
-                </li>
-                <li>
-                  <a className="hover:text-accent-primary transition-colors duration-200 ease-linear motion-reduce:transition-none" href="/terms-of-use">
-                    Terms
-                  </a>
-                </li>
-                <li>
-                  <button type="button" className="hover:text-accent-primary cursor-pointer text-left transition-colors duration-200 ease-linear motion-reduce:transition-none">
-                    Your Privacy Choices
-                  </button>
-                </li>
-              </ul>
-            </nav>
             <p>© HIM Robotics 2026</p>
           </div>
         </div>

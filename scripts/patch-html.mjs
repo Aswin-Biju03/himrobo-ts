@@ -369,7 +369,7 @@ const CSS_RULES = `    <style id="him-services-style">
         section#services,
         section#case-studies,
         section#careers {
-            scroll-margin-top: 96px !important;
+            scroll-margin-top: 0px !important;
         }
 
         @media (max-width: 820px) {
@@ -769,8 +769,14 @@ const scrollSyncScript = `<script id="him-services-scroll-sync">
 
     function scrollToSection(targetEl, targetId) {
       if (!targetEl) return;
-      var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 90;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      var rect = targetEl.getBoundingClientRect();
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      var targetY = rect.top + scrollTop;
+
+      window.scrollTo({
+        top: Math.round(targetY),
+        behavior: 'smooth'
+      });
       if (window.history && window.history.pushState) {
         window.history.pushState(null, '', '#' + targetId);
       }

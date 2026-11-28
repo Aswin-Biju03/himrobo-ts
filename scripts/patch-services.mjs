@@ -397,7 +397,15 @@ section#about,
 section#services,
 section#case-studies,
 section#careers {
-  scroll-margin-top: 96px !important;
+  scroll-margin-top: 0px !important;
+}
+
+/* Hide legal & privacy choices buttons in footer */
+footer div.tablet\:gap-2 > nav,
+footer nav[aria-label*="Legal"],
+footer a[href*="/privacy"],
+footer a[href*="/terms-of-use"] {
+  display: none !important;
 }
 
 @media (max-width: 860px) {
