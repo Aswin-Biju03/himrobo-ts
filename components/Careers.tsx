@@ -47,100 +47,114 @@ export default function Careers({ className = '' }: CareersProps) {
         </span>
       </h2>
 
-      <div className="tablet:col-span-12 desktop:col-span-10 desktop:col-start-2 tablet:flex-row tablet:gap-14 laptop:gap-20 tablet:p-columns-1/1 rounded-medium desktop:rounded-large col-span-6 col-start-1 flex flex-col gap-10 border border-black bg-white px-8 py-12">
-        <div className="tablet:w-1/2 flex flex-col justify-between gap-8">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#e05c00' }} />
-              <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#475569' }}>
-                Talent &amp; Culture
-              </span>
-            </div>
-            <h3 className="text-heading-3" style={{ margin: 0, lineHeight: 1.25 }}>
-              Building the future of intelligent robotics.
-            </h3>
-            <p style={{ fontSize: '16px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-              At HIM Robotics, we believe the most impactful engineering happens where intelligent software meets physical hardware.
-              <br />
-              <br />
-              We offer the agility and direct ownership of a high-tech startup, combined with decades of Tier-1 deployment experience across Europe, the US, and Asia-Pacific.
-            </p>
+      <div className="tablet:col-span-12 desktop:col-span-10 desktop:col-start-2 col-span-6 col-start-1 him-careers-grid">
+        <div className="him-careers-manifesto">
+          <div className="him-careers-meta">
+            <span className="him-careers-kicker">
+              <span className="him-careers-dot" aria-hidden="true" />
+              01 / Talent &amp; Culture
+            </span>
+            <span className="him-careers-region-tag">Pune · EU · US · APAC</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', paddingTop: '24px', borderTop: '1px solid #e2e8f0' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span style={{ fontSize: '32px', fontWeight: 700, color: '#e05c00', lineHeight: 1 }}>100%</span>
-              <span style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#64748b' }}>
-                Hardware + AI Ownership
-              </span>
+
+          <div className="him-careers-body">
+            <h3 className="him-careers-headline">
+              Building the future of <span className="him-careers-accent">intelligent robotics.</span>
+            </h3>
+            <div className="him-careers-copy">
+              <p className="him-careers-lead">
+                At HIM Robotics, we believe the most impactful engineering happens where intelligent software meets physical hardware.
+              </p>
+              <p className="him-careers-sub">
+                We offer the agility and direct ownership of a high-tech startup, combined with decades of Tier-1 deployment experience across Europe, the US, and Asia-Pacific.
+              </p>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span style={{ fontSize: '32px', fontWeight: 700, color: '#061A1E', lineHeight: 1 }}>Global</span>
-              <span style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#64748b' }}>
-                EU, US &amp; APAC Footprint
-              </span>
+          </div>
+
+          <div className="him-careers-metrics">
+            <div className="him-careers-metric">
+              <span className="him-careers-metric-val is-accent">100%</span>
+              <span className="him-careers-metric-label">Hardware + AI Ownership</span>
+            </div>
+            <div className="him-careers-metric">
+              <span className="him-careers-metric-val">Global</span>
+              <span className="him-careers-metric-label">EU, US &amp; APAC Footprint</span>
             </div>
           </div>
         </div>
 
-        <div className="tablet:w-1/2 flex flex-col justify-between gap-6">
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '28px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#94a3b8' }} />
-                <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#475569' }}>
-                  Hiring Status
-                </span>
-              </div>
-              <span style={{ fontSize: '12px', fontWeight: 600, background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '9999px', padding: '4px 12px', color: '#475569' }}>
-                Fully Staffed
-              </span>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <h4 style={{ fontSize: '18px', fontWeight: 700, color: '#0f172a', margin: 0, lineHeight: 1.3 }}>
-                No active opportunities for now
-              </h4>
-              <p style={{ fontSize: '14px', color: '#64748b', margin: 0, lineHeight: 1.6 }}>
-                All engineering and deployment positions are currently filled. We are not actively hiring at this moment, but our talent pool is always open for standout contributors.
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '16px', borderTop: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b' }}>
-                Disciplines we hire for in the future:
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 500, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '9999px', padding: '6px 14px', color: '#334155' }}>
-                  Robotics Software
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 500, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '9999px', padding: '6px 14px', color: '#334155' }}>
-                  ML &amp; Computer Vision
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 500, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '9999px', padding: '6px 14px', color: '#334155' }}>
-                  Hardware &amp; Mechatronics
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 500, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '9999px', padding: '6px 14px', color: '#334155' }}>
-                  Embedded Systems
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 500, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '9999px', padding: '6px 14px', color: '#334155' }}>
-                  PLC &amp; Automation
-                </span>
-              </div>
-            </div>
+        <div className="him-careers-roster">
+          <div className="him-careers-roster-head">
+            <span className="him-careers-roster-kicker">02 / Hiring Status</span>
+            <span className="him-careers-status-pill">
+              <span className="him-careers-status-dot" aria-hidden="true" />
+              Fully Staffed
+            </span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <p style={{ fontSize: '14px', color: '#64748b', margin: 0, lineHeight: 1.5 }}>
-              Want to be on our radar for future expansion? Join our talent network.
+          <div className="him-careers-roster-intro">
+            <h4 className="him-careers-roster-title">No active opportunities for now</h4>
+            <p className="him-careers-roster-desc">
+              All engineering and deployment positions are currently filled. We are not actively hiring at this moment, but our talent pool is always open for standout contributors.
             </p>
+          </div>
+
+          <div className="him-careers-disciplines">
+            <span className="him-careers-disciplines-label">Disciplines we hire for in the future</span>
+            <ul className="him-careers-list">
+              <li className="him-careers-list-item">
+                <span className="him-careers-item-left">
+                  <span className="him-careers-item-idx">01</span>
+                  <span className="him-careers-item-name">Robotics Software</span>
+                </span>
+                <span className="him-careers-item-tag">ROS2 · C++</span>
+              </li>
+              <li className="him-careers-list-item">
+                <span className="him-careers-item-left">
+                  <span className="him-careers-item-idx">02</span>
+                  <span className="him-careers-item-name">ML &amp; Computer Vision</span>
+                </span>
+                <span className="him-careers-item-tag">Perception</span>
+              </li>
+              <li className="him-careers-list-item">
+                <span className="him-careers-item-left">
+                  <span className="him-careers-item-idx">03</span>
+                  <span className="him-careers-item-name">Hardware &amp; Mechatronics</span>
+                </span>
+                <span className="him-careers-item-tag">Kinematics</span>
+              </li>
+              <li className="him-careers-list-item">
+                <span className="him-careers-item-left">
+                  <span className="him-careers-item-idx">04</span>
+                  <span className="him-careers-item-name">Embedded Systems</span>
+                </span>
+                <span className="him-careers-item-tag">Real-Time</span>
+              </li>
+              <li className="him-careers-list-item">
+                <span className="him-careers-item-left">
+                  <span className="him-careers-item-idx">05</span>
+                  <span className="him-careers-item-name">PLC &amp; Automation</span>
+                </span>
+                <span className="him-careers-item-tag">Field Deploy</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="him-careers-cta-wrap">
+            <p className="him-careers-cta-hint">Want to be on our radar for future expansion? Join our talent network.</p>
             <a
               href="mailto:sales@himrobo.com?subject=Talent%20Pool%20Application%20-%20HIM%20Robotics"
               target="_blank"
               rel="noopener noreferrer"
-              className="group grid-pile text-button bg-accent-primary h-11 w-fit cursor-pointer items-center overflow-clip rounded-full text-white font-medium [--outline-offset:var(--outline-offset-inset)]"
+              className="group grid-pile text-button bg-accent-primary him-careers-cta cursor-pointer items-center overflow-clip rounded-full [--outline-offset:var(--outline-offset-inset)]"
             >
               <span className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-tertiary delay-0" aria-hidden="true" />
               <span className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-secondary delay-50" aria-hidden="true" />
-              <span className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-black delay-120" aria-hidden="true" />
-              <span className="relative justify-self-center px-5">Join Talent Network →</span>
+              <span className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none him-careers-cta-wipe-end delay-120" aria-hidden="true" />
+              <span className="him-careers-cta-label justify-self-center">
+                <span>Join Talent Network</span>
+                <span className="him-careers-cta-arrow" aria-hidden="true">→</span>
+              </span>
             </a>
           </div>
         </div>

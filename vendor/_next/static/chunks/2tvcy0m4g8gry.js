@@ -47,7 +47,14 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
   var isPrev = idx < N;
   var stateClass = isActive ? " is-active" : (isNext ? " is-next" : " is-prev");
   var tagNames = ["Consulting", "Tech Solutions", "Recommender", "Labs / Research"];
+  var capLists = [
+    ["DFAA & Cost Reduction", "FEA / CFD Analysis", "PLC & Actuators"],
+    ["Industrial & Defence", "Custom DAQ & IoT", "ML Analytics"],
+    ["Risk Prediction", "De-Skilling AI", "Anomaly Detection"],
+    ["Gesture Interfaces", "Camera / Laser / IR", "Adaptive AI"]
+  ];
   var tag = tagNames[idx] || "Service";
+  var caps = capLists[idx] || [];
 
   return (0, a.jsxs)("div", {
     "data-is-active": isActive,
@@ -61,10 +68,10 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
             style: { display: "flex", alignItems: "center", gap: "8px" },
             children: [
               (0, a.jsx)("span", { className: "him-live-dot" }),
-              (0, a.jsx)("span", { className: "him-badge-text", children: "0" + (idx + 1) + " • " + tag })
+              (0, a.jsx)("span", { className: "him-badge-text", children: "0" + (idx + 1) + " // " + tag })
             ]
           }),
-          (0, a.jsx)("span", { className: "him-step-badge", children: "0" + (idx + 1) + " / 04" })
+          (0, a.jsx)("span", { className: "him-step-badge", children: "0" + (idx + 1) + " — 04" })
         ]
       }),
       (0, a.jsx)("h3", { className: "him-card-title text-heading-4", children: svc.title }),
@@ -72,17 +79,29 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
         className: "him-card-desc text-paragraph-medium",
         children: (0, a.jsx)(eh.Body, { data: svc.text })
       }),
+      (0, a.jsx)("div", {
+        className: "him-card-caps",
+        children: caps.map(function(cap, capIdx) {
+          return (0, a.jsx)("span", { className: "him-card-cap", children: cap }, capIdx);
+        })
+      }),
       (0, a.jsxs)("div", {
         className: "him-card-footer",
         children: [
-          (0, a.jsx)("div", {
-            className: "him-card-dots",
-            children: [0, 1, 2, 3].map(function(dotIdx) {
-              return (0, a.jsx)("span", {
-                key: dotIdx,
-                className: "him-card-dot" + (dotIdx === idx ? " active" : "")
-              });
-            })
+          (0, a.jsxs)("div", {
+            className: "him-card-progress-wrap",
+            children: [
+              (0, a.jsx)("div", {
+                className: "him-card-dots",
+                children: [0, 1, 2, 3].map(function(dotIdx) {
+                  return (0, a.jsx)("span", {
+                    key: dotIdx,
+                    className: "him-card-dot" + (dotIdx === idx ? " active" : "")
+                  });
+                })
+              }),
+              (0, a.jsx)("span", { className: "him-card-hint", children: "Scroll / Select" })
+            ]
           }),
           dtReady ? (0, a.jsxs)("button", {
             type: "button",
@@ -92,8 +111,8 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
             children: [
               (0, a.jsx)("span", { children: "Explore Specs" }),
               (0, a.jsx)("svg", {
-                width: "16",
-                height: "16",
+                width: "15",
+                height: "15",
                 viewBox: "0 0 24 24",
                 fill: "none",
                 stroke: "currentColor",

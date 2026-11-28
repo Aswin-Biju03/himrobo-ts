@@ -2,22 +2,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const CSS_RULES = `
-/* --- HIM Robotics: Separate Services Cards & Fly-In Animation --- */
+/* --- HIM Robotics: Swiss-Industrial Services Precision Console --- */
 
 /* Deck Container */
 .him-services-deck-wrap {
   position: relative !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 14px !important;
+  gap: 10px !important;
   width: 100% !important;
-  max-width: 480px !important;
-  margin-bottom: 32px !important;
+  max-width: 540px !important;
+  margin-bottom: 24px !important;
   justify-self: end !important;
   grid-column: 1 / -1 !important;
   z-index: 10 !important;
   opacity: 0;
-  transform: translate3d(80px, 0, 0);
+  transform: translate3d(48px, 0, 0);
   transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
   will-change: transform, opacity;
@@ -28,62 +28,74 @@ const CSS_RULES = `
   transform: translate3d(0, 0, 0) !important;
 }
 
-/* 4 Interactive Service Tabs (top of cards) */
+/* Unified 4-Segment Index Rail */
 .him-tabs-grid {
   display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 8px !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
   width: 100% !important;
+  padding: 4px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(6, 26, 30, 0.14) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px -8px rgba(6, 26, 30, 0.1) !important;
 }
 
 .him-tab-btn {
   display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding: 8px 12px !important;
-  border-radius: 10px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  padding: 8px 10px !important;
+  border-radius: 11px !important;
   cursor: pointer !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: background-color 0.22s ease, color 0.22s ease !important;
   text-align: left !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  background: rgba(255, 255, 255, 0.85) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  color: #3f3f46 !important;
+  border: none !important;
+  background: transparent !important;
+  color: #061a1e !important;
   outline: none !important;
 }
 
 .him-tab-btn:hover {
-  background: #ffffff !important;
+  background: rgba(224, 92, 0, 0.08) !important;
+}
+
+.him-tab-btn:hover .him-tab-num {
   color: #e05c00 !important;
-  border-color: #e05c00 !important;
-  box-shadow: 0 2px 10px rgba(224, 92, 0, 0.18) !important;
-  transform: translateY(-1px) !important;
 }
 
 .him-tab-btn.active {
-  background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
+  background: #e05c00 !important;
   color: #ffffff !important;
-  border-color: #e05c00 !important;
-  box-shadow: 0 4px 14px rgba(224, 92, 0, 0.4) !important;
-  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 4px 12px rgba(224, 92, 0, 0.26) !important;
 }
 
 .him-tab-num {
-  font-size: 11px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.04em !important;
-  opacity: 0.9 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(6, 26, 30, 0.45) !important;
+  line-height: 1 !important;
+  transition: color 0.22s ease !important;
+}
+
+.him-tab-btn.active .him-tab-num {
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .him-tab-title {
-  flex: 1 !important;
+  width: 100% !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.25 !important;
 }
 
 /* Cards Stack Deck Area */
@@ -92,64 +104,58 @@ const CSS_RULES = `
   display: grid !important;
   grid-template-areas: "card" !important;
   width: 100% !important;
-  min-height: 290px !important;
+  min-height: 310px !important;
   perspective: 1200px !important;
 }
 
-/* Individual Separate Service Card */
+/* Individual Architectural Service Card */
 .him-service-card {
   grid-area: card !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 14px !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
-  border: 1.5px solid rgba(224, 92, 0, 0.35) !important;
-  border-top: 4.5px solid #e05c00 !important;
-  border-radius: 20px !important;
-  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.2), 0 0 32px rgba(224, 92, 0, 0.14) !important;
-  padding: 24px 28px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  border: 1px solid rgba(6, 26, 30, 0.14) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 56px -12px rgba(6, 26, 30, 0.12) !important;
+  padding: 24px 28px 22px !important;
   will-change: transform, opacity;
   transform-origin: center right !important;
 }
 
-/* ========================================================
-   SEPARATE CARDS ANIMATE FROM SIDE ONE BY ONE ON SCROLL
-   ======================================================== */
-
-/* Active Card: Slid into place from side, fully visible & interactive */
+/* Active Card */
 .him-service-card.is-active {
   transform: translate3d(0, 0, 0) scale(1) !important;
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
   z-index: 10 !important;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Next Cards (upcoming): waiting to the side (off to the right) */
+/* Next Cards */
 .him-service-card.is-next {
-  transform: translate3d(120%, 0, 0) scale(0.95) !important;
+  transform: translate3d(110%, 0, 0) scale(0.96) !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: 15 !important;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Previous Cards (scrolled past): recessed back into a neat stack */
+/* Previous Cards */
 .him-service-card.is-prev {
-  transform: translate3d(-24px, -12px, 0) scale(0.95) !important;
+  transform: translate3d(-20px, -10px, 0) scale(0.96) !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: 2 !important;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 /* Card Header */
@@ -157,52 +163,44 @@ const CSS_RULES = `
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-bottom: 10px !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid rgba(6, 26, 30, 0.1) !important;
 }
 
 .him-live-dot {
-  width: 8px !important;
-  height: 8px !important;
+  width: 7px !important;
+  height: 7px !important;
   background-color: #e05c00 !important;
   border-radius: 999px !important;
   display: inline-block !important;
-  box-shadow: 0 0 10px #e05c00 !important;
-  animation: himDotPulse 1.6s infinite ease-in-out !important;
-}
-
-@keyframes himDotPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.45); opacity: 0.45; }
+  box-shadow: 0 0 0 3px rgba(224, 92, 0, 0.16) !important;
 }
 
 .him-badge-text {
+  font-family: var(--font-mono) !important;
   font-size: 11px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   color: #e05c00 !important;
 }
 
 .him-step-badge {
+  font-family: var(--font-mono) !important;
   font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
-  color: #71717a !important;
-  background: rgba(0, 0, 0, 0.04) !important;
-  padding: 3px 10px !important;
-  border-radius: 999px !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(6, 26, 30, 0.5) !important;
 }
 
 /* Card Title */
 .him-card-title,
 .him-card-title.text-heading-4 {
-  font-size: 1.85rem !important;
-  font-weight: 800 !important;
-  line-height: 1.25 !important;
-  color: #111827 !important;
-  letter-spacing: -0.025em !important;
+  font-size: 2.6rem !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  color: #061a1e !important;
+  letter-spacing: -0.035em !important;
   margin: 0 !important;
 }
 
@@ -212,12 +210,32 @@ const CSS_RULES = `
 .him-card-desc.text-paragraph-medium,
 .him-card-desc.text-paragraph-medium p,
 .him-card-desc * {
-  font-size: 1.22rem !important;
-  line-height: 1.72 !important;
-  color: #374151 !important;
+  font-size: 1.48rem !important;
+  line-height: 1.62 !important;
+  color: rgba(6, 26, 30, 0.78) !important;
   font-weight: 450 !important;
-  flex: 1 !important;
   margin: 0 !important;
+}
+
+/* Capability Chips Row */
+.him-card-caps {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 2px !important;
+}
+
+.him-card-cap {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  padding: 4px 10px !important;
+  border-radius: 9999px !important;
+  background: #f6f4f0 !important;
+  border: 1px solid rgba(6, 26, 30, 0.14) !important;
+  color: #061a1e !important;
+  line-height: 1.3 !important;
 }
 
 /* Card Footer */
@@ -225,52 +243,74 @@ const CSS_RULES = `
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 8px !important;
+  padding-top: 14px !important;
   margin-top: auto !important;
+  border-top: 1px solid rgba(6, 26, 30, 0.1) !important;
 }
 
-/* Mini dots inside card */
+.him-card-progress-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
 .him-card-dots {
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 5px !important;
 }
 
 .him-card-dot {
-  width: 8px !important;
-  height: 8px !important;
+  width: 10px !important;
+  height: 5px !important;
   border-radius: 999px !important;
-  background: #d4d4d8 !important;
-  transition: all 0.3s ease !important;
+  background: rgba(6, 26, 30, 0.16) !important;
+  transition: width 0.3s ease, background-color 0.3s ease !important;
 }
 
 .him-card-dot.active {
-  width: 24px !important;
+  width: 28px !important;
   background: #e05c00 !important;
-  box-shadow: 0 0 10px rgba(224, 92, 0, 0.4) !important;
 }
 
-/* Detail Button inside each card */
+.him-card-hint {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: rgba(6, 26, 30, 0.42) !important;
+}
+
+/* Detail Button */
 .him-detail-btn {
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
-  padding: 8px 16px !important;
+  padding: 9px 18px !important;
   border-radius: 999px !important;
   border: none !important;
-  background: linear-gradient(135deg, #e05c00 0%, #ff7315 100%) !important;
-  color: #fff !important;
+  background: #e05c00 !important;
+  color: #ffffff !important;
   cursor: pointer !important;
-  box-shadow: 0 4px 16px rgba(224, 92, 0, 0.38) !important;
-  font-size: 12px !important;
+  font-size: 12.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  transition: all 0.2s ease !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 4px 14px rgba(224, 92, 0, 0.26) !important;
+  transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease !important;
 }
 
 .him-detail-btn:hover {
-  transform: translateY(-2px) scale(1.02) !important;
-  box-shadow: 0 6px 20px rgba(224, 92, 0, 0.5) !important;
+  background: #c94f00 !important;
+  box-shadow: 0 6px 18px rgba(224, 92, 0, 0.36) !important;
+  transform: translateY(-1px) !important;
+}
+
+.him-detail-btn svg {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.him-detail-btn:hover svg {
+  transform: translateX(3px) !important;
 }
 
 /* --- HIM Robotics: Center Header Navbar --- */
@@ -377,15 +417,21 @@ section#careers {
   .him-services-deck-wrap {
     max-width: 100% !important;
   }
+  .him-tabs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
   .him-card-title,
   .him-card-title.text-heading-4 {
-    font-size: 1.5rem !important;
+    font-size: 2rem !important;
   }
   .him-card-desc,
   .him-card-desc p,
   .him-card-desc.text-paragraph-medium,
   .him-card-desc.text-paragraph-medium p {
-    font-size: 1.02rem !important;
+    font-size: 1.32rem !important;
+  }
+  .him-card-hint {
+    display: none !important;
   }
 }
 `;
@@ -458,7 +504,14 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
   var isPrev = idx < N;
   var stateClass = isActive ? " is-active" : (isNext ? " is-next" : " is-prev");
   var tagNames = ["Consulting", "Tech Solutions", "Recommender", "Labs / Research"];
+  var capLists = [
+    ["DFAA & Cost Reduction", "FEA / CFD Analysis", "PLC & Actuators"],
+    ["Industrial & Defence", "Custom DAQ & IoT", "ML Analytics"],
+    ["Risk Prediction", "De-Skilling AI", "Anomaly Detection"],
+    ["Gesture Interfaces", "Camera / Laser / IR", "Adaptive AI"]
+  ];
   var tag = tagNames[idx] || "Service";
+  var caps = capLists[idx] || [];
 
   return (0, a.jsxs)("div", {
     "data-is-active": isActive,
@@ -472,10 +525,10 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
             style: { display: "flex", alignItems: "center", gap: "8px" },
             children: [
               (0, a.jsx)("span", { className: "him-live-dot" }),
-              (0, a.jsx)("span", { className: "him-badge-text", children: "0" + (idx + 1) + " • " + tag })
+              (0, a.jsx)("span", { className: "him-badge-text", children: "0" + (idx + 1) + " // " + tag })
             ]
           }),
-          (0, a.jsx)("span", { className: "him-step-badge", children: "0" + (idx + 1) + " / 04" })
+          (0, a.jsx)("span", { className: "him-step-badge", children: "0" + (idx + 1) + " — 04" })
         ]
       }),
       (0, a.jsx)("h3", { className: "him-card-title text-heading-4", children: svc.title }),
@@ -483,17 +536,29 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
         className: "him-card-desc text-paragraph-medium",
         children: (0, a.jsx)(eh.Body, { data: svc.text })
       }),
+      (0, a.jsx)("div", {
+        className: "him-card-caps",
+        children: caps.map(function(cap, capIdx) {
+          return (0, a.jsx)("span", { className: "him-card-cap", children: cap }, capIdx);
+        })
+      }),
       (0, a.jsxs)("div", {
         className: "him-card-footer",
         children: [
-          (0, a.jsx)("div", {
-            className: "him-card-dots",
-            children: [0, 1, 2, 3].map(function(dotIdx) {
-              return (0, a.jsx)("span", {
-                key: dotIdx,
-                className: "him-card-dot" + (dotIdx === idx ? " active" : "")
-              });
-            })
+          (0, a.jsxs)("div", {
+            className: "him-card-progress-wrap",
+            children: [
+              (0, a.jsx)("div", {
+                className: "him-card-dots",
+                children: [0, 1, 2, 3].map(function(dotIdx) {
+                  return (0, a.jsx)("span", {
+                    key: dotIdx,
+                    className: "him-card-dot" + (dotIdx === idx ? " active" : "")
+                  });
+                })
+              }),
+              (0, a.jsx)("span", { className: "him-card-hint", children: "Scroll / Select" })
+            ]
           }),
           dtReady ? (0, a.jsxs)("button", {
             type: "button",
@@ -503,8 +568,8 @@ function dtRenderServiceCard(svc, idx, N, onExplore, a, eh, dtReady) {
             children: [
               (0, a.jsx)("span", { children: "Explore Specs" }),
               (0, a.jsx)("svg", {
-                width: "16",
-                height: "16",
+                width: "15",
+                height: "15",
                 viewBox: "0 0 24 24",
                 fill: "none",
                 stroke: "currentColor",

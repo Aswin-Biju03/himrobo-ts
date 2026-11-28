@@ -154,13 +154,13 @@ createServer((req: IncomingMessage, res: ServerResponse) => {
   // 4) Static compiled assets at original paths
   if (url.pathname.startsWith('/_next/static/')) {
     const file = path.join(VENDOR, url.pathname);
-    if (fs.existsSync(file) && fs.statSync(file).isFile()) return sendFile(req, res, file, true);
+    if (fs.existsSync(file) && fs.statSync(file).isFile()) return sendFile(req, res, file, !dev);
   }
 
   // 5) Direct /assets/ from public/assets/
   if (url.pathname.startsWith('/assets/')) {
     const file = path.join(__dirname, 'public', url.pathname);
-    if (fs.existsSync(file) && fs.statSync(file).isFile()) return sendFile(req, res, file, true);
+    if (fs.existsSync(file) && fs.statSync(file).isFile()) return sendFile(req, res, file, !dev);
   }
 
   // 6) Fast-path /static/ from public/static/
