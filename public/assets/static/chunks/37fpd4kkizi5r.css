@@ -410,7 +410,7 @@ section#careers {
 }
 
 /* Hide legal & privacy choices buttons in footer */
-footer div.tablet\:gap-2 > nav,
+footer div.tablet:gap-2 > nav,
 footer nav[aria-label*="Legal"],
 footer a[href*="/privacy"],
 footer a[href*="/terms-of-use"] {
