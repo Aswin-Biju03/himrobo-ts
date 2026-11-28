@@ -446,23 +446,6 @@ section#careers {
 
 
 
-/* Constrain About Section Figure Height */
-#about figure.asset-container,
-figure.asset-container[style*="aspect-ratio:755"] {
-    max-height: 420px !important;
-    overflow: hidden !important;
-    border-radius: 20px !important;
-}
-
-#about figure.asset-container img,
-figure.asset-container[style*="aspect-ratio:755"] img {
-    max-height: 420px !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-    opacity: 1 !important;
-}
-
-
 /* --- HIM Robotics: Global Carousel 80vh Height Bounds --- */
 .him-carousel-section,
 section.grid-pile.aspect-2\/1,
@@ -521,4 +504,11 @@ section.aspect-2\/1 img {
 img[src*="1786993548-20230818_ian-ward_enduro_0335-2-1"],
 img[src*="img-6"] {
     object-position: center 80% !important;
+}
+
+
+/* Remove Join us button */
+header nav a[href*="mailto:sales@himrobo.com"],
+header nav li:has(a[href*="mailto:sales@himrobo.com"]) {
+    display: none !important;
 }

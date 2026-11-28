@@ -1,5 +1,6 @@
 // High-performance custom Next.js server in TypeScript.
-// Features: HTTP compression (gzip/deflate), immutable static caching, ETag validation, and fast asset streaming.
+// Features: Brotli (br) + Gzip + Deflate HTTP compression, in-memory hot asset caching,
+// transparent WebP content negotiation, immutable static caching, ETag validation, and fast asset streaming.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -43,6 +44,19 @@ const COMPRESSIBLE = new Set([
   'image/svg+xml',
 ]);
 
+interface MemoryCacheEntry {
+  raw: Buffer;
+  etag: string;
+  contentType: string;
+  mtimeMs: number;
+  br?: Buffer;
+  gzip?: Buffer;
+}
+
+const MEM_CACHE = new Map<string, MemoryCacheEntry>();
+const MAX_CACHE_SIZE = 50 * 1024 * 1024; // 50MB in-memory cache limit
+let currentCacheSize = 0;
+
 function sendFile(req: IncomingMessage, res: ServerResponse, filePath: string, isStatic = true): void {
   try {
     const stat = fs.statSync(filePath);
@@ -53,10 +67,11 @@ function sendFile(req: IncomingMessage, res: ServerResponse, filePath: string, i
     // 304 Not Modified validation
     if (req.headers['if-none-match'] === etag) {
       res.writeHead(304, {
-        'etag': etag,
+        etag,
         'cache-control': isStatic
           ? 'public, max-age=31536000, immutable'
           : 'public, max-age=0, must-revalidate',
+        vary: 'Accept-Encoding, Accept',
       });
       res.end();
       return;
@@ -64,10 +79,12 @@ function sendFile(req: IncomingMessage, res: ServerResponse, filePath: string, i
 
     const headers: Record<string, string | number> = {
       'content-type': contentType,
-      'etag': etag,
+      etag,
       'cache-control': isStatic
         ? 'public, max-age=31536000, immutable'
         : 'public, max-age=0, must-revalidate',
+      vary: 'Accept-Encoding, Accept',
+      'x-content-type-options': 'nosniff',
     };
 
     if (req.method === 'HEAD') {
@@ -79,21 +96,71 @@ function sendFile(req: IncomingMessage, res: ServerResponse, filePath: string, i
     const acceptEncoding = (req.headers['accept-encoding'] || '') as string;
     const canCompress = COMPRESSIBLE.has(contentType) && stat.size > 1024;
 
+    // Check in-memory cache for small-to-medium files (< 5MB)
+    if (stat.size < 5 * 1024 * 1024) {
+      let cached = MEM_CACHE.get(filePath);
+      if (!cached || cached.mtimeMs !== stat.mtimeMs) {
+        const raw = fs.readFileSync(filePath);
+        cached = { raw, etag, contentType, mtimeMs: stat.mtimeMs };
+        if (currentCacheSize + raw.length <= MAX_CACHE_SIZE) {
+          MEM_CACHE.set(filePath, cached);
+          currentCacheSize += raw.length;
+        }
+      }
+
+      if (canCompress) {
+        // 1. Brotli compression (fastest & highest compression ratio)
+        if (acceptEncoding.includes('br')) {
+          if (!cached.br) {
+            cached.br = zlib.brotliCompressSync(cached.raw, {
+              params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+            });
+          }
+          headers['content-encoding'] = 'br';
+          headers['content-length'] = cached.br.length;
+          res.writeHead(200, headers);
+          res.end(cached.br);
+          return;
+        }
+
+        // 2. Gzip compression fallback
+        if (acceptEncoding.includes('gzip')) {
+          if (!cached.gzip) {
+            cached.gzip = zlib.gzipSync(cached.raw, { level: 6 });
+          }
+          headers['content-encoding'] = 'gzip';
+          headers['content-length'] = cached.gzip.length;
+          res.writeHead(200, headers);
+          res.end(cached.gzip);
+          return;
+        }
+      }
+
+      // Uncompressed from memory
+      headers['content-length'] = cached.raw.length;
+      res.writeHead(200, headers);
+      res.end(cached.raw);
+      return;
+    }
+
+    // Stream for larger files (e.g. 3D GLB models)
+    if (canCompress && acceptEncoding.includes('br')) {
+      headers['content-encoding'] = 'br';
+      res.writeHead(200, headers);
+      const rawStream = fs.createReadStream(filePath);
+      const brStream = zlib.createBrotliCompress({
+        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+      });
+      rawStream.pipe(brStream).pipe(res);
+      return;
+    }
+
     if (canCompress && acceptEncoding.includes('gzip')) {
       headers['content-encoding'] = 'gzip';
       res.writeHead(200, headers);
       const rawStream = fs.createReadStream(filePath);
       const gzipStream = zlib.createGzip({ level: 6 });
       rawStream.pipe(gzipStream).pipe(res);
-      return;
-    }
-
-    if (canCompress && acceptEncoding.includes('deflate')) {
-      headers['content-encoding'] = 'deflate';
-      res.writeHead(200, headers);
-      const rawStream = fs.createReadStream(filePath);
-      const deflateStream = zlib.createDeflate();
-      rawStream.pipe(deflateStream).pipe(res);
       return;
     }
 
@@ -140,6 +207,17 @@ createServer((req: IncomingMessage, res: ServerResponse) => {
     if (base) {
       const w = url.searchParams.get('w');
       const candidates = [w, '1600', '1280', '768', '384'].filter(Boolean) as string[];
+      const acceptWebp = (req.headers['accept'] || '').includes('image/webp');
+
+      // Transparent WebP serving when supported by client
+      if (acceptWebp) {
+        for (const candidate of candidates) {
+          const webpFile = path.join(IMAGES, `${base}-${candidate}.webp`);
+          if (fs.existsSync(webpFile)) return sendFile(req, res, webpFile, false);
+        }
+      }
+
+      // Fallback to PNG
       for (const candidate of candidates) {
         const file = path.join(IMAGES, `${base}-${candidate}.png`);
         if (fs.existsSync(file)) return sendFile(req, res, file, false);

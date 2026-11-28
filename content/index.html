@@ -11,6 +11,7 @@
         as="font" crossorigin="" type="font/woff2" />
     <link rel="preload" href="/assets/static/media/700.p.2zot_-u5q74-2.woff2?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6"
         as="font" crossorigin="" type="font/woff2" />
+    <link rel="preload" as="image" href="/local-image-v2?url=https%3A%2F%2Fwww.datocms-assets.com%2F221981%2F1786993338-20230817_ian-ward_enduro_rotor_line_7656-4.png&amp;w=1600&amp;q=90&amp;v=rf2" fetchpriority="high" />
     <link rel="preload" href="/models/arm.glb" as="fetch" crossorigin="anonymous" />
     <link rel="stylesheet" href="/assets/static/chunks/37fpd4kkizi5r.css?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6&v=2"
         data-precedence="next" />
@@ -67,6 +68,13 @@
     <script src="/assets/static/chunks/0cz1d0mv5g_q7.js?dpl=dpl_ZZUrGx3xn2xnWaKg1fF6mqevUSa6" noModule=""></script>
     <style>div.flex.justify-between.laptop\:px-\[inherit\],.laptop\:px-\[inherit\]>span{visibility:hidden!important;opacity:0!important}</style>
     <style id="him-services-style">
+
+/* Remove Join us button */
+header nav a[href*="mailto:sales@himrobo.com"],
+header nav li:has(a[href*="mailto:sales@himrobo.com"]) {
+    display: none !important;
+}
+
 
 /* Center Engineer image (img-6 / Slide 2 of second carousel) */
 img[src*="1786993548-20230818_ian-ward_enduro_0335-2-1"],
@@ -129,23 +137,7 @@ section.aspect-2\/1 img {
     visibility: visible !important;
 }
 
-/* Constrain About Section Figure Height */
-#about figure.asset-container,
-figure.asset-container[style*="aspect-ratio:755"] {
-    max-height: 420px !important;
-    overflow: hidden !important;
-    border-radius: 20px !important;
-}
-
-#about figure.asset-container img,
-figure.asset-container[style*="aspect-ratio:755"] img {
-    max-height: 420px !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-    opacity: 1 !important;
-}
-
-        /* Native Smooth Scrolling (Zero External Libraries) */
+/* Native Smooth Scrolling (Zero External Libraries) */
         html {
             scroll-behavior: smooth !important;
         }
@@ -1008,15 +1000,7 @@ figure.asset-container[style*="aspect-ratio:755"] img {
         </nav>
         <nav>
             <ul class="tablet:gap-2 flex flex-wrap items-end justify-end gap-1">
-                <li><a href="mailto:sales@himrobo.com" target="_blank" rel="noopener noreferrer"
-                        class="group grid-pile text-button bg-accent-primary h-10 w-fit cursor-pointer items-center overflow-clip rounded-full text-white [--outline-offset:var(--outline-offset-inset)] pointer-events-auto"><span
-                            class="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-tertiary delay-0"
-                            aria-hidden="true"></span><span
-                            class="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-secondary delay-50"
-                            aria-hidden="true"></span><span
-                            class="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-black delay-120"
-                            aria-hidden="true"></span><span class="relative justify-self-center px-4">Join us</span></a>
-                </li>
+                
                 <li><button type="button"
                         class="group grid-pile text-button bg-accent-primary h-10 w-fit cursor-pointer items-center overflow-clip rounded-full text-white [--outline-offset:var(--outline-offset-inset)] pointer-events-auto"
                         aria-haspopup="dialog" aria-expanded="false"><span

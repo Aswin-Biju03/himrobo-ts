@@ -51,28 +51,7 @@ export default function Header({ className = '', onContactClick }: HeaderProps) 
       {/* Right Action Buttons */}
       <nav aria-label="Action Navigation">
         <ul className="tablet:gap-2 flex flex-wrap items-end justify-end gap-1">
-          <li>
-            <a
-              href="mailto:sales@himrobo.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group grid-pile text-button bg-accent-primary h-10 w-fit cursor-pointer items-center overflow-clip rounded-full text-white [--outline-offset:var(--outline-offset-inset)] pointer-events-auto"
-            >
-              <span
-                className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-tertiary delay-0"
-                aria-hidden="true"
-              />
-              <span
-                className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-accent-secondary delay-50"
-                aria-hidden="true"
-              />
-              <span
-                className="pointer-events-none size-full -translate-x-full rounded-[inherit] transition-transform duration-600 ease-in-out group-hover:translate-x-0 motion-reduce:transition-none bg-black delay-120"
-                aria-hidden="true"
-              />
-              <span className="relative justify-self-center px-4">Join us</span>
-            </a>
-          </li>
+          
           <li>
             <button
               type="button"
