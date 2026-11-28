@@ -38,7 +38,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         status: 200,
         headers: {
           'content-type': 'image/png',
-          'cache-control': 'public, max-age=31536000, immutable',
+          'cache-control': 'no-cache, no-store, must-revalidate',
         },
       });
     }

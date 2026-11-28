@@ -804,3 +804,153 @@ header.z-header {
 .him-careers-cta:hover .him-careers-cta-arrow {
   transform: translateX(4px);
 }
+
+/* -------------------------------------------------------------
+ * Cinematic Image & Carousel Height Constraints
+ * ----------------------------------------------------------- */
+.him-carousel-section,
+section.grid-pile[class*="aspect-2/1"],
+section.grid-pile.aspect-2\/1 {
+  aspect-ratio: 21 / 9 !important;
+  max-height: 480px !important;
+  min-height: 280px !important;
+  width: 100% !important;
+  overflow: clip !important;
+  border-radius: var(--radius-medium, 3.2rem) !important;
+}
+
+@media (min-width: 1680px) {
+  .him-carousel-section,
+  section.grid-pile[class*="aspect-2/1"],
+  section.grid-pile.aspect-2\/1 {
+    max-height: 520px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .him-carousel-section,
+  section.grid-pile[class*="aspect-2/1"],
+  section.grid-pile.aspect-2\/1 {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 380px !important;
+    border-radius: var(--radius-small, 2rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .him-carousel-section,
+  section.grid-pile[class*="aspect-2/1"],
+  section.grid-pile.aspect-2\/1 {
+    aspect-ratio: 4 / 3 !important;
+    max-height: 280px !important;
+  }
+}
+
+.him-carousel-section ol,
+.him-carousel-section li,
+.him-carousel-section figure,
+.him-carousel-section img,
+section.grid-pile[class*="aspect-2/1"] ol,
+section.grid-pile[class*="aspect-2/1"] li,
+section.grid-pile[class*="aspect-2/1"] figure,
+section.grid-pile[class*="aspect-2/1"] img,
+section.grid-pile.aspect-2\/1 ol,
+section.grid-pile.aspect-2\/1 li,
+section.grid-pile.aspect-2\/1 figure,
+section.grid-pile.aspect-2\/1 img {
+  max-height: inherit !important;
+  height: 100% !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+#about figure.asset-container {
+  max-height: 460px !important;
+  overflow: hidden !important;
+}
+
+#about figure.asset-container img {
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+
+
+
+
+/* Constrain About Section Figure Height */
+#about figure.asset-container,
+figure.asset-container[style*="aspect-ratio:755"] {
+    max-height: 420px !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+}
+
+#about figure.asset-container img,
+figure.asset-container[style*="aspect-ratio:755"] img {
+    max-height: 420px !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    opacity: 1 !important;
+}
+
+
+/* --- HIM Robotics: Global Carousel 80vh Height Bounds --- */
+.him-carousel-section,
+section.grid-pile.aspect-2\/1,
+section.aspect-2\/1 {
+    height: 80vh !important;
+    max-height: 80vh !important;
+    min-height: 80vh !important;
+    aspect-ratio: auto !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+}
+
+.him-carousel-section ol,
+section.grid-pile.aspect-2\/1 ol,
+section.aspect-2\/1 ol {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+}
+
+.him-carousel-section li,
+section.grid-pile.aspect-2\/1 li,
+section.aspect-2\/1 li,
+.him-carousel-section li > div,
+section.grid-pile.aspect-2\/1 li > div,
+section.aspect-2\/1 li > div,
+.him-carousel-section figure,
+section.grid-pile.aspect-2\/1 figure,
+section.aspect-2\/1 figure {
+    height: 100% !important;
+    max-height: 100% !important;
+}
+
+.him-carousel-section img,
+section.grid-pile.aspect-2\/1 img,
+section.aspect-2\/1 img {
+    height: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    opacity: 1 !important;
+}
+
+.asset-container .asset-media,
+.asset-container[data-animate-on-load=true] .asset-media,
+.asset-container[data-animate-on-load=true][data-has-loaded=true] .asset-media {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* Center Engineer image (img-6 / Slide 2 of second carousel) */
+img[src*="1786993548-20230818_ian-ward_enduro_0335-2-1"],
+img[src*="img-6"] {
+    object-position: center 80% !important;
+}

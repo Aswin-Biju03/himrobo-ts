@@ -120,8 +120,14 @@ createServer((req: IncomingMessage, res: ServerResponse) => {
   // 1) Next.js router data fetches -> 404 forces full-navigation fallback.
   if (url.searchParams.has('_rsc')) return notFound(res);
 
-  // 2) Fast-path /local-image and /_next/image to local pre-generated width variants
-  if (url.pathname === '/_next/image' || url.pathname === '/local-image') {
+  // Favicon fast-path
+  if (url.pathname === '/favicon.ico') {
+    const faviconFile = path.join(__dirname, 'public', 'favicon.svg');
+    if (fs.existsSync(faviconFile)) return sendFile(req, res, faviconFile, true);
+  }
+
+  // 2) Fast-path /local-image, /local-image-v2 and /_next/image to local pre-generated width variants
+  if (url.pathname === '/_next/image' || url.pathname === '/local-image' || url.pathname === '/local-image-v2') {
     const raw = url.searchParams.get('url') || '';
     let name = '';
     try {
@@ -136,7 +142,7 @@ createServer((req: IncomingMessage, res: ServerResponse) => {
       const candidates = [w, '1600', '1280', '768', '384'].filter(Boolean) as string[];
       for (const candidate of candidates) {
         const file = path.join(IMAGES, `${base}-${candidate}.png`);
-        if (fs.existsSync(file)) return sendFile(req, res, file, true);
+        if (fs.existsSync(file)) return sendFile(req, res, file, false);
       }
     }
     return notFound(res);

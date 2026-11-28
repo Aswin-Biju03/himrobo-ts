@@ -432,7 +432,8 @@ export default function Hero({ className = '' }: HeroProps) {
 
       {/* Hero Interactive Image Carousel */}
       <section
-        className="grid-pile aspect-2/1"
+        className="grid-pile aspect-2/1 him-carousel-section"
+        style={{ height: '80vh', maxHeight: '80vh', overflow: 'hidden', borderRadius: '20px' }}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
