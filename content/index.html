@@ -69,6 +69,188 @@
     <style>div.flex.justify-between.laptop\:px-\[inherit\],.laptop\:px-\[inherit\]>span{visibility:hidden!important;opacity:0!important}</style>
     <style id="him-services-style">
 
+/* ========================================================
+   HIM Robotics: Awwwards-Caliber Visual & Motion Architecture
+   ======================================================== */
+
+/* 1. Global Reading Progress Bar */
+#him-scroll-progress {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 3px !important;
+    width: 0% !important;
+    background: linear-gradient(90deg, #e05c00 0%, #ff8c38 100%) !important;
+    z-index: 99999 !important;
+    pointer-events: none !important;
+    transition: width 0.06s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 0 12px rgba(224, 92, 0, 0.6) !important;
+}
+
+/* 2. Sleek Swiss-Industrial Scrollbar */
+::-webkit-scrollbar {
+    width: 7px !important;
+}
+::-webkit-scrollbar-track {
+    background: #f6f4f0 !important;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(6, 26, 30, 0.22) !important;
+    border-radius: 9999px !important;
+    border: 2px solid #f6f4f0 !important;
+    transition: background 0.2s ease !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #e05c00 !important;
+}
+
+/* 3. Glassmorphic Header Elevation on Scroll */
+header.z-header {
+    transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                backdrop-filter 0.35s ease !important;
+}
+header.z-header.him-header-scrolled {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(6, 26, 30, 0.08) !important;
+    box-shadow: 0 8px 30px -4px rgba(6, 26, 30, 0.06) !important;
+}
+
+/* 4. Contact Button Magnetic Elevation */
+header nav button[aria-haspopup="dialog"] {
+    position: relative !important;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 16px rgba(224, 92, 0, 0.26) !important;
+}
+header nav button[aria-haspopup="dialog"]:hover {
+    transform: translateY(-2px) scale(1.03) !important;
+    box-shadow: 0 10px 28px rgba(224, 92, 0, 0.42) !important;
+}
+header nav button[aria-haspopup="dialog"]:active {
+    transform: translateY(0px) scale(0.98) !important;
+}
+
+/* 5. Hero Technical Precision Status Ticker */
+.him-hero-telemetry-rail {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 6px 16px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(6, 26, 30, 0.12) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 4px 16px -2px rgba(6, 26, 30, 0.06) !important;
+    margin-bottom: 22px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    user-select: none !important;
+    animation: himPulseGlow 4s infinite alternate ease-in-out !important;
+}
+@keyframes himPulseGlow {
+    0% { border-color: rgba(6, 26, 30, 0.12); box-shadow: 0 4px 16px -2px rgba(6, 26, 30, 0.06); }
+    100% { border-color: rgba(224, 92, 0, 0.38); box-shadow: 0 6px 20px -2px rgba(224, 92, 0, 0.14); }
+}
+
+.him-telemetry-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 9999px !important;
+    background: #00d26a !important;
+    box-shadow: 0 0 0 3px rgba(0, 210, 106, 0.25) !important;
+    display: inline-block !important;
+    animation: himDotBlink 2s infinite ease-in-out !important;
+}
+@keyframes himDotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.him-telemetry-code {
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    color: #061a1e !important;
+    text-transform: uppercase !important;
+}
+
+.him-telemetry-sep {
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    color: rgba(6, 26, 30, 0.25) !important;
+}
+
+.him-telemetry-extra {
+    font-family: var(--font-mono) !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.06em !important;
+    color: rgba(6, 26, 30, 0.58) !important;
+    text-transform: uppercase !important;
+}
+
+@media (max-width: 640px) {
+    .him-telemetry-extra, .him-telemetry-sep:nth-of-type(2) {
+        display: none !important;
+    }
+}
+
+/* 6. Awwwards Scroll Reveal System */
+.him-reveal {
+    opacity: 0 !important;
+    transform: translate3d(0, 28px, 0) !important;
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: opacity, transform !important;
+}
+.him-reveal.him-revealed {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+}
+.him-delay-1 { transition-delay: 0.12s !important; }
+.him-delay-2 { transition-delay: 0.24s !important; }
+.him-delay-3 { transition-delay: 0.36s !important; }
+
+/* 7. Tactical Card & Interactive Hover Physics */
+.him-carousel-section {
+    transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 16px 40px -12px rgba(6, 26, 30, 0.12) !important;
+}
+.him-carousel-section:hover {
+    box-shadow: 0 24px 50px -10px rgba(6, 26, 30, 0.18) !important;
+}
+.him-carousel-section img {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.him-carousel-section:hover img {
+    transform: scale(1.02) !important;
+}
+
+/* About Section Image Card */
+#about figure.asset-container {
+    transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 16px 40px -12px rgba(6, 26, 30, 0.12) !important;
+    cursor: default !important;
+}
+#about figure.asset-container:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 28px 60px -14px rgba(6, 26, 30, 0.22) !important;
+}
+#about figure.asset-container img {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+#about figure.asset-container:hover img {
+    transform: scale(1.03) !important;
+}
+
+
 /* Remove Join us button */
 header nav a[href*="mailto:sales@himrobo.com"],
 header nav li:has(a[href*="mailto:sales@himrobo.com"]) {
@@ -974,6 +1156,7 @@ section.aspect-2\/1 img {
 </head>
 
 <body>
+    <div id="him-scroll-progress" aria-hidden="true"></div>
     <div hidden=""><!--$--><!--/$--></div>
     <script>(self.__next_s = self.__next_s || []).push([0, { "data-cookieconsent": "ignore", "children": "\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag() { dataLayer.push(arguments); }\ngtag('consent', 'default', {\n  ad_personalization: 'denied',\n  ad_storage: 'denied',\n  ad_user_data: 'denied',\n  analytics_storage: 'denied',\n  functionality_storage: 'denied',\n  personalization_storage: 'denied',\n  security_storage: 'granted',\n  wait_for_update: 500,\n});\ngtag('set', 'ads_data_redaction', true);\ngtag('set', 'url_passthrough', false);\n", "id": "google-consent-mode" }])</script>
     <script>(self.__next_s = self.__next_s || []).push(["/noop.js", { "data-cbid": "b2983154-f402-4b27-bbc9-a7acc2de7ea1", "data-blockingmode": "auto", "data-widget-enabled": "false", "id": "Cookiebot" }])</script>
@@ -1145,7 +1328,7 @@ section.aspect-2\/1 img {
                         style="transform:translateY(-22%)"></span></div>
             </section>
             <section
-                class="layout-grid laptop:gap-y-14 gap-y-8 pt-(--spacer-small) not-has-[+[data-block=structured-text]]:pb-(--spacer-small) first:pt-(--spacer-large)">
+                class="layout-grid laptop:gap-y-14 gap-y-8 pt-(--spacer-small) him-reveal not-has-[+[data-block=structured-text]]:pb-(--spacer-small) first:pt-(--spacer-large)">
                 <h1
                     class="text-heading-1 tablet:col-span-9 tablet:col-start-2 laptop:col-span-9 laptop:col-start-3 laptop:max-w-250 col-span-6 col-start-1 text-balance">
                     <span role="text"
@@ -1287,7 +1470,7 @@ section.aspect-2\/1 img {
                                     style="transform:translateX(-100%)"></span></span></button></li>
                 </ul>
             </section>
-            <section id="about" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
+            <section id="about" class="him-reveal" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
                 <h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span
                         class="tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5"><span
                             class="flex flex-wrap gap-[inherit]"><span
@@ -1580,7 +1763,7 @@ section.aspect-2\/1 img {
                                     style="transform:translateX(-100%)"></span></span></button></li>
                 </ul>
             </section>
-            <section id="case-studies" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
+            <section id="case-studies" class="him-reveal" class="layout-grid laptop:grid-rows-[auto_1fr] py-(--spacer-medium)">
                 <h2 class="laptop:col-span-6 laptop:row-start-1 col-span-full max-w-175"><span
                         class="tablet:gap-0.75 laptop:gap-1.25 flex flex-col gap-0.5"><span
                             class="flex flex-wrap gap-[inherit]"><span
@@ -1608,7 +1791,7 @@ section.aspect-2\/1 img {
                     </div>
                 </div>
             </section>
-            <section id="careers" class="layout-grid tablet:gap-y-20 laptop:gap-y-28 gap-y-12 py-(--spacer-medium)">
+            <section id="careers" class="him-reveal" class="layout-grid tablet:gap-y-20 laptop:gap-y-28 gap-y-12 py-(--spacer-medium)">
                 <h2 class="text-heading-1 laptop:max-w-210 tablet:max-w-130 col-span-full max-w-100 place-self-center text-center text-balance">
                     <span role="text" aria-label="Careers at HIM Robotics"><span class=""><span
                                 class="grid-pile-inline h-(--tag-height) overflow-clip rounded-[calc(var(--tag-height)/2)] whitespace-nowrap *:rounded-[inherit] [--tag-height:1.25em] laptop:[--tag-height:1.3em]"
@@ -2024,6 +2207,53 @@ section.aspect-2\/1 img {
       }
     });
   }
+    // ----------------------------------------------------
+    // 5. Awwwards Motion Architecture: Progress Bar, Header Blur, & Scroll Reveals
+    // ----------------------------------------------------
+    var progressBar = document.getElementById('him-scroll-progress');
+    var headerEl = document.querySelector('header.z-header') || document.querySelector('header');
+
+    function onScrollAwwwards() {
+      var scrollY = window.scrollY || window.pageYOffset;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        var progress = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+        progressBar.style.width = progress + '%';
+      }
+      if (headerEl) {
+        if (scrollY > 30) {
+          headerEl.classList.add('him-header-scrolled');
+        } else {
+          headerEl.classList.remove('him-header-scrolled');
+        }
+      }
+    }
+
+    window.addEventListener('scroll', onScrollAwwwards, { passive: true });
+    onScrollAwwwards();
+
+    if ('IntersectionObserver' in window) {
+      var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('him-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.him-reveal').forEach(function(el) {
+        revealObserver.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.him-reveal').forEach(function(el) {
+        el.classList.add('him-revealed');
+      });
+    }
+
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
