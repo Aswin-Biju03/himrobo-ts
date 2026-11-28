@@ -36,7 +36,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       const webpName = `${base}-${candidate}.webp`;
       const cachedWebp = MEM_CACHE.get(webpName);
       if (cachedWebp) {
-        return new Response(cachedWebp.data, {
+        return new Response(new Uint8Array(cachedWebp.data), {
           status: 200,
           headers: {
             'content-type': cachedWebp.contentType,
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       if (fs.existsSync(webpPath)) {
         const fileData = fs.readFileSync(webpPath);
         MEM_CACHE.set(webpName, { data: fileData, contentType: 'image/webp' });
-        return new Response(fileData, {
+        return new Response(new Uint8Array(fileData), {
           status: 200,
           headers: {
             'content-type': 'image/webp',
@@ -64,7 +64,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     const pngName = `${base}-${candidate}.png`;
     const cachedPng = MEM_CACHE.get(pngName);
     if (cachedPng) {
-      return new Response(cachedPng.data, {
+      return new Response(new Uint8Array(cachedPng.data), {
         status: 200,
         headers: {
           'content-type': cachedPng.contentType,
@@ -77,7 +77,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     if (fs.existsSync(pngPath)) {
       const fileData = fs.readFileSync(pngPath);
       MEM_CACHE.set(pngName, { data: fileData, contentType: 'image/png' });
-      return new Response(fileData, {
+      return new Response(new Uint8Array(fileData), {
         status: 200,
         headers: {
           'content-type': 'image/png',

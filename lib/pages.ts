@@ -49,7 +49,7 @@ export function servePage(request: Request | NextRequest, file: string, status: 
     });
   }
 
-  return new Response(cached.html, {
+  return new Response(new Uint8Array(cached.html), {
     status,
     headers: {
       'content-type': 'text/html; charset=utf-8',
