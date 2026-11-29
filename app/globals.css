@@ -883,9 +883,11 @@ section.grid-pile.aspect-2\/1 img {
 
 
 /* Center Engineer image (img-6 / Slide 2 of second carousel) */
+.him-carousel-section img[src*="1786993548-20230818_ian-ward_enduro_0335-2-1"],
+.him-carousel-section img[src*="img-6"],
 img[src*="1786993548-20230818_ian-ward_enduro_0335-2-1"],
 img[src*="img-6"] {
-    object-position: center 80% !important;
+    object-position: center 75% !important;
 }
 
 
